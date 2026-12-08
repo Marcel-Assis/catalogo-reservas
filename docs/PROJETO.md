@@ -25,3 +25,6 @@ React + TypeScript + Vite; CSS com tokens e sem dependências de UI nesta primei
 - [ ] Validar privacidade, segurança e acessibilidade.
 
 Dados, preços e ilustrações nesta etapa são fictícios; marca e política de reserva pendentes. Não há reserva real nem persistência de dados de clientes.
+
+## Infraestrutura — 08/12/2026
+Projeto Supabase dedicado criado em São Paulo e schema inicial aplicado: produtos, administradores, reservas e itens, com RLS e bucket de imagens públicas. Operações de escrita bloqueadas para clientes; endpoints transacionais, proteção contra abuso, onboarding administrativo, integração do frontend e testes continuam pendentes. SQL registrado em database/initial_catalog_schema.sql.
