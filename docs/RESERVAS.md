@@ -50,3 +50,5 @@ Sacola sem consulta WhatsApp como alternativa de finalização. Painel mostra fo
 Pedidos: paid_at e delivered_at independentes, idempotentes, apenas admin. Primeira marcação converte em venda e protege contra expiração; estoque já debitado. Cancelamento simples só antes da primeira marcação. Não há estorno automático. Controles técnicos recolhidos na aparência.
 
 Comprovante inclui total_cents e itens com nome, quantidade e preço gravados. WhatsApp usa resumo legível; tentativas incertas pedem conferência sem códigos ou afirmação de sucesso.
+
+Web Push após reserva confirmada: envio criptografado em waitUntil, somente dispositivos de admins, dedupe por reserva/dispositivo, falhas não alteram estoque. Inscrição e teste via painel. Entrega depende do navegador/OS e não há retentativa agendada ainda.

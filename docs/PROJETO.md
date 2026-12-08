@@ -108,3 +108,6 @@ Pedidos abertos, tela inicial administrativa em Pedidos; testes e controles téc
 
 ## Comprovante e atendimento simples
 Total e itens retornados pelo servidor a partir dos preços registrados na reserva. Pix mostra total em destaque. Mensagens WhatsApp usam nome, itens, quantidades e total, sem UUID; tentativa incerta pede conferência, sem afirmar confirmação. Códigos permanecem internos no painel. CI e deploy a confirmar.
+
+## Avisos Web Push
+VAPID criado no Cloudflare, privada como segredo, nodejs_compat ativo. Inscrição por sessão administrativa, consentimento direto e lista restrita de provedores. Push criptografado por web-push/aes128gcm via fetch após confirmação do pedido, nome, itens, quantidades e total; deduplicação por reserva e dispositivo. Falha de push não invalida compra. Sem fila de retentativa autônoma nesta versão; pedido sempre disponível no painel. Teste real requer celular autorizado; iOS 16.4+ exige PWA na tela inicial. CI/deploy a confirmar. Avisos podem mostrar informações na tela bloqueada; usar aparelho pessoal e desativar antes de compartilhar aparelho.

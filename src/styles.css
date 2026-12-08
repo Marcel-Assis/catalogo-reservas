@@ -30,3 +30,5 @@
 .order-milestones{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:12px 0}.order-milestones button{min-height:48px}.technical-settings{margin:20px 0;color:var(--muted)}.technical-settings summary{cursor:pointer;padding:10px}.technical-settings .panel{margin:12px 0}
 
 .pix-total{display:grid;gap:4px;padding:14px 12px;margin:12px 0;border-radius:12px;background:var(--soft);text-align:center}.pix-total strong{font-size:clamp(26px,6vw,36px);color:var(--pink);font-variant-numeric:tabular-nums}
+
+.push-settings{display:grid;gap:8px}.push-settings p{margin:0}.push-settings .primary,.push-settings .secondary{min-height:48px}

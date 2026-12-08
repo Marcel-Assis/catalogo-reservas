@@ -1,3 +1,4 @@
+import {notifyOrder,pushConfigured} from '../lib/order-push.mjs';
 import {receiptDetails} from '../../src/order-message.mjs';
 import {parseCheckout} from '../../src/checkout-logic.mjs';
 const DB='https://hvmcrnxhjhdwifkityps.supabase.co';
@@ -24,7 +25,7 @@ async function diagnostics(request,env){
 }
 async function readBody(req){const reader=req.body?.getReader();if(!reader)return null;let size=0;const chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8192){await reader.cancel();return null}chunks.push(value)}const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}catch{return null}}
 async function bucket(secret,ip){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(ip));return Array.from(new Uint8Array(sig),b=>b.toString(16).padStart(2,'0')).join('')}
-export async function onRequestPost({request,env}){
+export async function onRequestPost({request,env,waitUntil}){
  if(new URL(request.url).searchParams.get('lancamento')==='1')return launchControl(request,env,true);
  if(new URL(request.url).searchParams.get('teste')==='1')return testCheckout(request,env);
  if(!ready(env))return reply({error:'Reserva automática indisponível.'},503);
@@ -48,6 +49,7 @@ export async function onRequestPost({request,env}){
  if(!receipt.ok)return reply({error:'Resultado não confirmado. Tente novamente com os mesmos dados.'},503);
  const rows=await receipt.json();const row=rows[0];if(!row||row.id!==id||!['reserved','sold','cancelled'].includes(row.status))return reply({error:'Resultado não confirmado.'},503);
  const details=receiptDetails(row.reservation_items);if(!details)return reply({error:'Não foi possível conferir o valor. Tente novamente com os mesmos dados.'},503);
+ if(row.status==='reserved'&&pushConfigured(env)&&typeof waitUntil==='function')waitUntil(notifyOrder(env,id,data.name,details));
  return reply({id:row.id,status:row.status,expires_at:row.expires_at,...details});
  }catch{return reply({error:'Conexão interrompida. Tente novamente com os mesmos dados.'},503)}
 }
