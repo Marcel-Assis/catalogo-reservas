@@ -90,3 +90,6 @@ Redirecionador `bycrisroza.pages.dev` criado e deploy aprovado; botão Compartil
 
 ## Ajuste de entrada numérica — feedback da administradora
 Componente monetário reutilizável em centavos inteiros com máscara 00,00, dígitos deslocados à esquerda, colagem e exclusão. Campos de quantidades inicial/movimentação e prazo usam texto numérico editável (vazio permitido durante digitação, faixa validada antes de salvar). Teclado numérico e seleção do valor ao focar; telefone permanece campo independente. Sem alterações de schema ou valores armazenados. Testes unitários e build/deploy a verificar; testar digitação em celular.
+
+## Compartilhamento acessível
+Link curto https://bycrisroza.pages.dev/ em destaque no topo do painel, com campo selecionável, botão copiar, confirmação visível e envio direto pelo WhatsApp. Sem link longo nem dependência de menu nativo. CI e deploy a confirmar.
