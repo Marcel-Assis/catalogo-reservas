@@ -122,3 +122,6 @@ Endereço direto /admin e /admin/ com rewrite SPA, compatibilidade #/admin; link
 
 ## Acesso administrativo visível
 Botão Minha loja no cabeçalho do catálogo, junto da sacola, com área de toque ampla e link direto /admin. Em telas pequenas os dois botões ficam na segunda linha do cabeçalho, sem exigir rolagem; link do rodapé mantido como alternativa. Acesso segue autenticado, sem alterar o fluxo de compra ou o cartão opcional. CI/deploy a confirmar.
+
+## Interface simplificada para leigos e idosos
+Menu administrativo em quatro ações grandes: Pedidos (início), Estampas, Compartilhar e Configurações. Pedidos mostram estados separados de pagamento e entrega, fotos, total e ações grandes; cancelar fica em Outras opções, códigos retirados da tela. Cadastro abre sob demanda; estoque com foto e ações por extenso. Compartilhar mantém URL curta e botão copiar. Notificações, histórico, personalização e controles técnicos ficam nas configurações; resumo e opções menos frequentes recolhidos. Catálogo com botão Escolher, carrinho identificado, contraste e tamanhos de toque de 48–58 px, rótulos legíveis. Nenhuma mudança de dados, reserva, segurança ou preço. Validar CI/deploy e uso físico.
