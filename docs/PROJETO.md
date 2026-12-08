@@ -99,3 +99,6 @@ Número de exemplo substituído pelo número fornecido no banco. Não fixar tele
 
 ## Mudança de fluxo solicitada pela loja
 Checkout com nome apenas, baixa imediata ao reservar e cancelamento/expiração restauram estoque. Pix opcional configurado no banco, editável na Aparência, sem fixar chave real no código. Busca e painel aceitam reservas sem telefone. Mantido controle de abertura e limites por IP; teste SQL com rollback e CI atualizado. Aviso com nome no painel; push ainda não implementado. Validar deploy e teste real do novo fluxo.
+
+## Ajustes de checkout e identificação visual de pedidos
+Sacola tem Finalizar pedido como única ação de compra; quando pausado, botão desabilitado com aviso e atualização periódica do estado. Sem retorno ao fluxo antigo de consulta WhatsApp. Painel de reservas exibe foto atual da estampa (por product_id), quantidade e subtotal, foto ampliável e total. Fotos antigas não são congeladas no pedido nesta etapa. CI/deploy a confirmar.

@@ -44,3 +44,5 @@ Controle privado checkout_control inicia fechado; alteração via sessão de adm
 
 ## Checkout somente nome e Pix opcional
 Cliente informa apenas nome, sem telefone. RPC create_named_reservation mantém baixa transacional, idempotência, pausa, limite de itens e verificação invisível + rate limit por IP. Sem telefone, não há limite por telefone nem identidade verificada; pedidos antigos preservados. Aviso no painel inclui nome do novo cliente, somente enquanto painel aberto. Pix configurável em store_settings, exibido na confirmação com botão copiar; não há integração bancária nem confirmação automática de pagamento. Valor e destinatário devem ser conferidos antes do pagamento. Notificações push com app fechado ainda pendentes.
+
+Sacola sem consulta WhatsApp como alternativa de finalização. Painel mostra foto atual do produto e total do pedido; produtos não localizados ou sem imagem mostram Sem foto. A foto não é snapshot histórico.
