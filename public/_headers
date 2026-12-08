@@ -8,3 +8,8 @@
   Cache-Control: no-cache
 /manifest.webmanifest
   Cache-Control: no-store
+
+/admin
+  Cache-Control: no-cache
+/admin.html
+  Cache-Control: no-cache

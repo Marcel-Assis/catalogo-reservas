@@ -125,3 +125,6 @@ Botão Minha loja no cabeçalho do catálogo, junto da sacola, com área de toqu
 
 ## Interface simplificada para leigos e idosos
 Menu administrativo em quatro ações grandes: Pedidos (início), Estampas, Compartilhar e Configurações. Pedidos mostram estados separados de pagamento e entrega, fotos, total e ações grandes; cancelar fica em Outras opções, códigos retirados da tela. Cadastro abre sob demanda; estoque com foto e ações por extenso. Compartilhar mantém URL curta e botão copiar. Notificações, histórico, personalização e controles técnicos ficam nas configurações; resumo e opções menos frequentes recolhidos. Catálogo com botão Escolher, carrinho identificado, contraste e tamanhos de toque de 48–58 px, rótulos legíveis. Nenhuma mudança de dados, reserva, segurança ou preço. Validar CI/deploy e uso físico.
+
+## Correção da entrada no login
+Ação Minha loja/Administração usa pushState e muda a tela React diretamente, sem recarregar ou depender de rewrite; popstate mantém Voltar funcionando. Build gera dist/admin.html com manifesto administrativo, servido pelo Pages na URL /admin (regra de reescrita removida). Login oferece alternativa de entrar novamente e verificação com prazo de 10 segundos. Sessão e autorização RLS preservadas. Testes/deploy e navegação em aparelho a confirmar.
