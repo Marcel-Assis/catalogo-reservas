@@ -1,5 +1,5 @@
-const url = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/,'');
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+export const url = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/,'');
+export const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
 export const configured=Boolean(url&&key);
 type Row={id:string;name:string;category:string;description:string;price_cents:number;available:number;image_paths:string[]};
 export async function loadCatalog(){
