@@ -14,3 +14,27 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PG_CONTAINER: ${{ job.services.postgres.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar migrações e testar invariantes
+        run: |
+          for file in database/test_bootstrap.sql database/initial_catalog_schema.sql database/transactional_stock.sql database/store_customization_and_admin.sql database/custom_colors_install_icons.sql database/reservation_lifecycle_stock_history.sql database/test_stock.sql database/test_reservation_lifecycle.sql; do
+            docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < "$file"
+          done
+      - name: Disputa simultânea da última unidade
+        run: bash database/test_concurrent_stock.sh

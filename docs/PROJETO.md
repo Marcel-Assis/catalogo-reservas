@@ -49,3 +49,6 @@ Feedback do piloto: dois seletores nativos de arquivos pareciam duplicados no de
 
 ## Lote 7 — ciclo de reservas e histórico de estoque
 Conta administrativa autorizada; deploy do seletor de fotos aprovado. Migração cria prazo configurável (24h padrão), encerramento/motivo, função de expiração idempotente, limites provisórios de reserva por telefone e por pedido, histórico privado e função transacional idempotente de ajuste/venda avulsa. Todas as funções de escrita continuam exclusivas de service_role. Teste SQL registrado em database/test_reservation_lifecycle.sql; documentação do contrato em docs/RESERVAS.md. Não há endpoint público nem agendador de expiração publicados; testes de concorrência em sessões independentes e verificação E2E pendentes. Nome/endereço curto aguardam definição. Não liberar reservas reais.
+
+### Complemento lote 7
+Painel com contadores (vendas limitadas ao histórico carregado), atualização manual, compartilhamento, filtros de reservas, consulta de histórico privado e prazo editável. CI com PostgreSQL 17 descartável, migrações e teste de duas sessões concorrentes; não usa o banco real nem credenciais reais. Build, teste concorrente e deploy a verificar. Advisor atual apontou proteção de senhas vazadas desativada (avaliar disponibilidade no plano; usar senha forte). A escrita pública continua indisponível.
