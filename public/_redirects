@@ -1,1 +1,1 @@
-# O catálogo e /admin têm entradas HTML próprias; não reescrever /admin para index.html.
+# Um único aplicativo. /admin.html é apenas compatibilidade para atalhos antigos.

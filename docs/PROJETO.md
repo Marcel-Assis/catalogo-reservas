@@ -128,3 +128,6 @@ Menu administrativo em quatro ações grandes: Pedidos (início), Estampas, Comp
 
 ## Correção da entrada no login
 Ação Minha loja/Administração usa pushState e muda a tela React diretamente, sem recarregar ou depender de rewrite; popstate mantém Voltar funcionando. Build gera dist/admin.html com manifesto administrativo, servido pelo Pages na URL /admin (regra de reescrita removida). Login oferece alternativa de entrar novamente e verificação com prazo de 10 segundos. Sessão e autorização RLS preservadas. Testes/deploy e navegação em aparelho a confirmar.
+
+## Um único endereço e aplicativo (decisão atual)
+Substitui a estratégia anterior de manifestos separados. Compartilhar e instalar a partir de https://bycrisroza.pages.dev/ para todos. Minha loja abre a administração internamente com pushState + estado React, sem navegar a outro documento. Uma única identidade de instalação (id, start_url, scope /); /admin antigo permanece apenas para compatibilidade e normaliza a /#/admin. Notificações abrem a seção interna. Sessão persistente e verificação de autorização preservadas; aparelho administrativo reconhecido pode reabrir o painel em modo instalado. Testes automatizados de rotas e manifesto; validação de login real e PWA no aparelho pendente.
