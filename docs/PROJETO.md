@@ -111,3 +111,5 @@ Total e itens retornados pelo servidor a partir dos preços registrados na reser
 
 ## Avisos Web Push
 VAPID criado no Cloudflare, privada como segredo, nodejs_compat ativo. Inscrição por sessão administrativa, consentimento direto e lista restrita de provedores. Push criptografado por web-push/aes128gcm via fetch após confirmação do pedido, nome, itens, quantidades e total; deduplicação por reserva e dispositivo. Falha de push não invalida compra. Sem fila de retentativa autônoma nesta versão; pedido sempre disponível no painel. Teste real requer celular autorizado; iOS 16.4+ exige PWA na tela inicial. CI/deploy a confirmar. Avisos podem mostrar informações na tela bloqueada; usar aparelho pessoal e desativar antes de compartilhar aparelho.
+
+Correção de publicação push: substituir web-push Node pela biblioteca WebCrypto @block65/webcrypto-web-push 2.0.0 (RFC 8291/8292), sem dependências de módulos Node no runtime. Teste de geração de payload criptografado com chaves efêmeras e transporte simulado. Publicação e entrega no celular ainda a validar.
