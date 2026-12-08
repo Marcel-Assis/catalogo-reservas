@@ -76,3 +76,6 @@ Build, CI e deploy do lote 11 aprovados. Chave de servidor configurada manualmen
 
 ## Lote 13 — teste privado integrado
 CI/deploy do lote 12 aprovados. Criado teste interno de conexão, Turnstile e ciclo de reserva/baixa/retry/cancelamento com rollback; botão na aba Reservas restrito a sessão administrativa, checkout público continua false. Teste SQL aplicado e aprovado; CI/deploy e teste no navegador pendentes. Sem produtos disponíveis e WhatsApp comercial ainda vazio.
+
+## Lote 14 — acompanhamento de reservas
+CI e deploy do lote 13 confirmados. Atualização automática de produtos e pedidos a cada 30 segundos enquanto painel visível, também ao retornar à aba; não sobrescreve rascunho de aparência nem formulários. Contador de reservas pendentes e aviso visual de novas reservas, ação para filtrar pendências, contato WhatsApp por pedido, indicação de última atualização/falha. Sem notificações push ou envio automático de mensagens (requer configuração adicional). Testes de detecção de novas reservas adicionados. Checkout público continua desligado; falta teste privado no navegador e configuração comercial. CI/deploy deste lote a confirmar.

@@ -18,3 +18,5 @@
 .checkout{max-width:540px;margin:16px auto}.checkout a{text-decoration:none;text-align:center}.checkout strong{overflow-wrap:anywhere}.checkout .toggle{align-items:flex-start}.checkout .toggle input{flex:none}
 
 .checkout label{font-size:18px;font-weight:650}.checkout input{font-size:18px;min-height:54px}.checkout-confirm{min-height:58px;font-size:19px}.checkout-summary{background:var(--soft);padding:12px 16px;border-radius:14px}.checkout-summary p{margin:6px 0}.checkout-error{font-size:16px;color:#8b2441}.checkout details p,.panel details p{overflow-wrap:anywhere}.checkout summary,.panel summary{cursor:pointer}.checkout .hint{line-height:1.5}
+
+.sync-status{font-size:13px;color:var(--muted);margin:6px 0 12px}.reservation-count{display:inline-grid;place-items:center;min-width:24px;padding:2px 6px;margin-left:6px;border-radius:20px;background:var(--pink);color:white;font-weight:700}.filters .active .reservation-count{background:white;color:var(--pink)}.reservation-alert{display:grid;gap:12px;background:var(--soft);border:1px solid var(--pink);padding:16px;border-radius:16px;margin:12px 0}.contact-customer{text-align:center;text-decoration:none;display:block}

@@ -35,3 +35,6 @@ Credencial SUPABASE_SERVER_KEY confirmada como binding secret_text no Cloudflare
 
 ## Teste privado de integração
 Aba Reservas > Testar reserva. A sessão administrativa autorizada recebe somente a chave pública Turnstile, executa verificação invisível real e chama POST /api/checkout?teste=1. Serviço verifica origem, autorização, token Turnstile, hostname e action. RPC checkout_self_test (exclusivo service_role) cria dados temporários em subtransação, testa baixa, idempotência e cancelamento, força rollback e verifica ausência dos registros. Não ativa checkout nem faz vendas reais. CI e deploy a validar; teste real exige sessão no navegador.
+
+## Acompanhamento de reservas
+Painel aberto e sessão válida: atualização a cada 30 segundos quando visível ou ao voltar à aba, sem resetar rascunhos. Aviso visual somente para novas pendências após primeira leitura; contador inclui todas as pendências carregadas. Contato WhatsApp abre conversa com texto sugerido; envio é manual. Não é push e não alerta com aplicativo fechado. Teste privado no navegador permanece obrigatório antes da ativação pública.
