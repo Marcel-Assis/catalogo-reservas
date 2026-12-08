@@ -1,0 +1,30 @@
+begin;
+do $$
+declare p uuid; rid uuid; req uuid:=gen_random_uuid(); op uuid:=gen_random_uuid(); items jsonb; qty int;
+begin
+ insert into public.products(name,price_cents,available,active) values('TESTE TRANSACIONAL',1500,50,true) returning id into p;
+ items:=jsonb_build_array(jsonb_build_object('product_id',p,'quantity',5));
+ rid:=public.create_customer_reservation(req,'Teste','00000000000',items);
+ if (select available from public.products where id=p)<>45 then raise exception 'reservation debit';end if;
+ if public.create_customer_reservation(req,'Teste','00000000000',items)<>rid then raise exception 'retry';end if;
+ if (select available from public.products where id=p)<>45 then raise exception 'duplicate debit';end if;
+ if public.expire_reservation(rid) then raise exception 'early expiry';end if;
+ update public.reservations set expires_at=now()-interval '1 second' where id=rid;
+ begin perform public.finish_reservation(rid,'sold');raise exception 'expected expiry rejection';exception when raise_exception then if sqlerrm<>'RESERVATION_EXPIRED' then raise;end if;end;
+ if not public.expire_reservation(rid) then raise exception 'expiry';end if;
+ if public.expire_reservation(rid) then raise exception 'double expiry';end if;
+ if (select available from public.products where id=p)<>50 then raise exception 'restock';end if;
+ if (select close_reason from public.reservations where id=rid)<>'expired' then raise exception 'reason';end if;
+ if public.record_stock_operation(op,p,'manual_sale',-2)<>48 then raise exception 'manual sale';end if;
+ if public.record_stock_operation(op,p,'manual_sale',-2)<>48 then raise exception 'manual sale retry';end if;
+ if (select available from public.products where id=p)<>48 then raise exception 'manual sale duplicate';end if;
+ if (select count(*) from public.stock_operations where request_id=op)<>1 then raise exception 'history';end if;
+ if public.record_stock_operation(gen_random_uuid(),p,'adjustment',3)<>51 then raise exception 'adjust';end if;
+ begin perform public.record_stock_operation(gen_random_uuid(),p,'manual_sale',-52);raise exception 'expected stock rejection';exception when raise_exception then if sqlerrm<>'INVALID_STOCK' then raise;end if;end;
+ perform public.create_customer_reservation(gen_random_uuid(),'Teste','00000000000',items);
+ perform public.create_customer_reservation(gen_random_uuid(),'Teste','00000000000',items);
+ begin perform public.create_customer_reservation(gen_random_uuid(),'Teste','00000000000',items);raise exception 'expected rate rejection';exception when raise_exception then if sqlerrm<>'RESERVATION_LIMIT' then raise;end if;end;
+ if (select available from public.products where id=p)<>41 then raise exception 'limit stock';end if;
+ if has_function_privilege('anon','public.create_customer_reservation(uuid,text,text,jsonb)','execute') or has_function_privilege('authenticated','public.record_stock_operation(uuid,uuid,text,integer)','execute') or has_table_privilege('anon','public.stock_operations','select') then raise exception 'public permission';end if;
+end $$;
+rollback;

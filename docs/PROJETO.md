@@ -46,3 +46,6 @@ Build e 11 testes do lote 5 aprovados. Build específico de piloto valida o proj
 
 ## Ajuste do cadastro de fotos
 Feedback do piloto: dois seletores nativos de arquivos pareciam duplicados no desktop. Substituídos por controles visuais personalizados, com câmera apenas em dispositivos de ponteiro coarse (heurística para celular/tablet) e botão Adicionar fotos em todos. Limite e estado ocupado desabilitam os seletores. Verificar em Android, iOS e desktop.
+
+## Lote 7 — ciclo de reservas e histórico de estoque
+Conta administrativa autorizada; deploy do seletor de fotos aprovado. Migração cria prazo configurável (24h padrão), encerramento/motivo, função de expiração idempotente, limites provisórios de reserva por telefone e por pedido, histórico privado e função transacional idempotente de ajuste/venda avulsa. Todas as funções de escrita continuam exclusivas de service_role. Teste SQL registrado em database/test_reservation_lifecycle.sql; documentação do contrato em docs/RESERVAS.md. Não há endpoint público nem agendador de expiração publicados; testes de concorrência em sessões independentes e verificação E2E pendentes. Nome/endereço curto aguardam definição. Não liberar reservas reais.
