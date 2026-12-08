@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {onRequestPost} from '../functions/api/checkout.js';
 const env={CHECKOUT_ENABLED:'true',TURNSTILE_SITE_KEY:'fake-site-for-testing',TURNSTILE_SECRET_KEY:'fake-secret-for-testing',CHECKOUT_RATE_SECRET:'a'.repeat(32),SUPABASE_SERVER_KEY:'sb_secret_fake_for_testing'};
 const id='00000000-0000-4000-8000-000000000001';
-const body={request_id:id,name:'Teste',phone:'21999991234',privacy:true,token:'fake-token',items:[{product_id:id,quantity:1}]};
+const body={request_id:id,name:'Teste',privacy:true,token:'fake-token',items:[{product_id:id,quantity:1}]};
 const request=(origin='https://catalogo-reservas.pages.dev')=>new Request('https://catalogo-reservas.pages.dev/api/checkout',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(body)});
 test('origem inválida não consulta serviços externos',async()=>{assert.equal((await onRequestPost({env,request:request('https://example.org')})).status,403)});
 test('verificação invisível rejeitada não altera estoque',async t=>{let calls=0;t.mock.method(globalThis,'fetch',async()=>{calls++;return Response.json({success:false})});const r=await onRequestPost({env,request:request()});assert.equal(r.status,400);assert.equal(calls,1)});

@@ -41,3 +41,6 @@ Painel aberto e sessão válida: atualização a cada 30 segundos quando visíve
 
 ## Abertura controlada pelo painel
 Controle privado checkout_control inicia fechado; alteração via sessão de administradora e serviço, valida teste real, WhatsApp e estampa. RPC create_public_reservation verifica controle sob lock; pausa bloqueia novos pedidos, mas permite retry com mesmo UUID de reserva já existente. Flag geral CHECKOUT_ENABLED continua necessária. Abertura comercial exige decisão da responsável; não habilitar antes de CI, deploy e teste em navegador. Teste seguro grava apenas data de aprovação, sem pedidos de teste persistidos.
+
+## Checkout somente nome e Pix opcional
+Cliente informa apenas nome, sem telefone. RPC create_named_reservation mantém baixa transacional, idempotência, pausa, limite de itens e verificação invisível + rate limit por IP. Sem telefone, não há limite por telefone nem identidade verificada; pedidos antigos preservados. Aviso no painel inclui nome do novo cliente, somente enquanto painel aberto. Pix configurável em store_settings, exibido na confirmação com botão copiar; não há integração bancária nem confirmação automática de pagamento. Valor e destinatário devem ser conferidos antes do pagamento. Notificações push com app fechado ainda pendentes.

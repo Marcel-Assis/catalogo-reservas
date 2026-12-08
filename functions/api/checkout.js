@@ -29,7 +29,7 @@ export async function onRequestPost({request,env}){
  if(!ready(env))return reply({error:'Reserva automática indisponível.'},503);
  const url=new URL(request.url);if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'Requisição inválida.'},403);
  const ip=request.headers.get('CF-Connecting-IP');if(!ip)return reply({error:'Não foi possível validar a conexão.'},403);
- const data=parseCheckout(await readBody(request));if(!data)return reply({error:'Confira nome, WhatsApp e quantidades.'},400);
+ const data=parseCheckout(await readBody(request));if(!data)return reply({error:'Confira nome e quantidades.'},400);
  const dbHeaders={apikey:env.SUPABASE_SERVER_KEY,'Content-Type':'application/json'};
  const rpc=(name,body)=>fetch(DB+'/rest/v1/rpc/'+name,{method:'POST',headers:dbHeaders,body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
  try{
@@ -39,8 +39,8 @@ export async function onRequestPost({request,env}){
  const limit=await rpc('consume_checkout_attempt',{p_bucket:await bucket(env.CHECKOUT_RATE_SECRET,ip)});
  if(!limit.ok)return reply({error:'Não foi possível validar o limite de tentativas.'},503);
  if(await limit.json()!==true)return reply({error:'Muitas tentativas. Tente novamente mais tarde.'},429);
- const result=await rpc('create_public_reservation',{p_request_id:data.request_id,p_name:data.name,p_phone:data.phone,p_items:data.items});
- if(!result.ok){const err=await result.json().catch(()=>({}));if(err.message==='CHECKOUT_PAUSED')return reply({error:'As reservas estão pausadas. Fale com a loja.',definite:true},409);if(err.message==='REQUEST_MISMATCH')return reply({error:'Confira se informou o mesmo nome e WhatsApp da primeira tentativa.',mismatch:true},409);if(['INSUFFICIENT_STOCK','RESERVATION_LIMIT','ORDER_LIMIT','DUPLICATE_ITEMS','INVALID_ITEMS'].includes(err.message))return reply({error:err.message==='INSUFFICIENT_STOCK'?'O estoque mudou. Revise a sacola.':err.message==='RESERVATION_LIMIT'?'Limite de reservas atingido.':'Não foi possível reservar esta seleção.',definite:true},409);return reply({error:'Não foi possível confirmar o resultado. Tente novamente com os mesmos dados.'},503)}
+ const result=await rpc('create_named_reservation',{p_request_id:data.request_id,p_name:data.name,p_items:data.items});
+ if(!result.ok){const err=await result.json().catch(()=>({}));if(err.message==='CHECKOUT_PAUSED')return reply({error:'As reservas estão pausadas. Fale com a loja.',definite:true},409);if(err.message==='REQUEST_MISMATCH')return reply({error:'Confira se informou o mesmo nome da primeira tentativa.',mismatch:true},409);if(['INSUFFICIENT_STOCK','RESERVATION_LIMIT','ORDER_LIMIT','DUPLICATE_ITEMS','INVALID_ITEMS'].includes(err.message))return reply({error:err.message==='INSUFFICIENT_STOCK'?'O estoque mudou. Revise a sacola.':err.message==='RESERVATION_LIMIT'?'Limite de reservas atingido.':'Não foi possível reservar esta seleção.',definite:true},409);return reply({error:'Não foi possível confirmar o resultado. Tente novamente com os mesmos dados.'},503)}
  const id=await result.json();
  if(typeof id!=='string'||!/^[0-9a-f-]{36}$/i.test(id))return reply({error:'Resultado não confirmado. Tente novamente.'},503);
  const receipt=await fetch(DB+'/rest/v1/reservations?id=eq.'+encodeURIComponent(id)+'&select=id,status,expires_at',{headers:dbHeaders,signal:AbortSignal.timeout(8000)});

@@ -96,3 +96,6 @@ Link curto https://bycrisroza.pages.dev/ em destaque no topo do painel, com camp
 
 ## Correção WhatsApp comercial
 Número de exemplo substituído pelo número fornecido no banco. Não fixar telefone real no código. Formulário aceita DDD e pontuação e normaliza antes de salvar; consulta pelo WhatsApp carrega configuração atual imediatamente antes de abrir a conversa. Campo de teste de contato no painel. CI e deploy a confirmar.
+
+## Mudança de fluxo solicitada pela loja
+Checkout com nome apenas, baixa imediata ao reservar e cancelamento/expiração restauram estoque. Pix opcional configurado no banco, editável na Aparência, sem fixar chave real no código. Busca e painel aceitam reservas sem telefone. Mantido controle de abertura e limites por IP; teste SQL com rollback e CI atualizado. Aviso com nome no painel; push ainda não implementado. Validar deploy e teste real do novo fluxo.
