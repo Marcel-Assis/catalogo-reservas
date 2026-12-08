@@ -28,3 +28,6 @@ Dados, preços e ilustrações nesta etapa são fictícios; marca e política de
 
 ## Infraestrutura — 08/12/2026
 Projeto Supabase dedicado criado em São Paulo e schema inicial aplicado: produtos, administradores, reservas e itens, com RLS e bucket de imagens públicas. Operações de escrita bloqueadas para clientes; endpoints transacionais, proteção contra abuso, onboarding administrativo, integração do frontend e testes continuam pendentes. SQL registrado em database/initial_catalog_schema.sql.
+
+## Lote 2 — 08/12/2026
+Funções transacionais reserve_stock, finish_reservation e adjust_stock aplicadas; acesso exclusivo service_role. Teste SQL de rollback e invariantes registrado em database/test_stock.sql. Catálogo conectado via Data API quando as variáveis públicas são configuradas; modo demonstração separado. Atualização a cada 30 segundos e ao focar, fotos reais e galeria, manifesto e página offline (não permite reservas offline). CI para build. Ainda pendentes: revisar resultado do teste SQL e CI, lockfile, ícones PNG e teste de instalação, login/painel, endpoints de administração e checkout com proteção contra abuso, publicação. Sem reserva pública habilitada.
