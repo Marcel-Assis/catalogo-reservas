@@ -70,3 +70,6 @@ Público majoritariamente idoso: dois campos, um CTA principal, sem CAPTCHA inte
 
 ## Lote 11 — recuperação e operação
 CI e publicação do lote 10 aprovados. Recuperação de tentativa após recarregar a mesma aba com UUID e seleção em sessionStorage (sem PII do cliente), retorno à finalização, reentrada dos dados e preservação da tentativa em caso de divergência, busca por código no painel e testes unitários. Falta validar CI/deploy e teste em navegador. Credencial privada de runtime ainda ausente e checkout desligado. Limitação: não recupera necessariamente após fechar a aba ou mudar de aparelho; aviso e suporte WhatsApp continuam necessários.
+
+## Lote 12 — configuração e diagnóstico
+Build, CI e deploy do lote 11 aprovados. Chave de servidor configurada manualmente como segredo no Cloudflare; checkout desativado. Implementado diagnóstico restrito ao painel, valida autorização e leitura privada sem retornar dados/segredos, com testes simulados. Banco ainda sem estampas disponíveis e sem WhatsApp comercial. Validar CI/deploy e diagnóstico em sessão real; depois teste integrado de reserva e cancelamento antes do lançamento.

@@ -29,3 +29,6 @@ Widget Turnstile exclusivo, modo invisible, configurado para o domínio piloto n
 
 ## Recuperação de tentativa
 Antes do POST, guardar em sessionStorage apenas UUID e seleção (IDs, nomes de estampas e quantidades); nunca nome/telefone/token. Reload na mesma aba recupera a tentativa e solicita os mesmos dados de contato para repetir a operação com o mesmo UUID. Mismatch não é resultado definitivo: corrigir dados ou contatar a loja. Remover registro somente em resposta definitiva ou comprovante. Se armazenamento falhar, não enviar novo POST. Fechar a aba, limpar armazenamento ou trocar dispositivo ainda pode perder tentativa; não há garantia de recuperação nesses casos. Busca administrativa por nome, telefone e códigos. Checkout permanece desativado até configuração da chave e teste real.
+
+## Diagnóstico de ativação
+Credencial SUPABASE_SERVER_KEY confirmada como binding secret_text no Cloudflare. CHECKOUT_ENABLED continua false. Diagnóstico acessível somente com sessão administrativa autorizada: valida membership pela API com JWT e chave publicável, testa leitura privada de zero linhas com chave de servidor e retorna somente flags. Não retorna credenciais nem PII. A administradora pode conferir na aba Reservas. Teste real do checkout e configuração do WhatsApp comercial ainda pendentes.

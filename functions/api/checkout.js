@@ -2,8 +2,20 @@ import {parseCheckout} from '../../src/checkout-logic.mjs';
 const DB='https://hvmcrnxhjhdwifkityps.supabase.co';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
-function ready(env){return env.CHECKOUT_ENABLED==='true'&&typeof env.TURNSTILE_SITE_KEY==='string'&&env.TURNSTILE_SITE_KEY.length>10&&typeof env.TURNSTILE_SECRET_KEY==='string'&&env.TURNSTILE_SECRET_KEY.length>10&&typeof env.CHECKOUT_RATE_SECRET==='string'&&env.CHECKOUT_RATE_SECRET.length>=32&&typeof env.SUPABASE_SERVER_KEY==='string'&&env.SUPABASE_SERVER_KEY.startsWith('sb_secret_')}
-export function onRequestGet({env}){return reply(ready(env)?{enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false})}
+function configured(env){return typeof env.TURNSTILE_SITE_KEY==='string'&&env.TURNSTILE_SITE_KEY.length>10&&typeof env.TURNSTILE_SECRET_KEY==='string'&&env.TURNSTILE_SECRET_KEY.length>10&&typeof env.CHECKOUT_RATE_SECRET==='string'&&env.CHECKOUT_RATE_SECRET.length>=32&&typeof env.SUPABASE_SERVER_KEY==='string'&&env.SUPABASE_SERVER_KEY.startsWith('sb_secret_')}
+function ready(env){return env.CHECKOUT_ENABLED==='true'&&configured(env)}
+export function onRequestGet({env,request}){if(request&&new URL(request.url).searchParams.get('diagnostico')==='1')return diagnostics(request,env);return reply(ready(env)?{enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false})}
+async function diagnostics(request,env){
+ const auth=request.headers.get('Authorization');
+ if(!auth?.startsWith('Bearer ')||auth.length>8192||!env.VITE_SUPABASE_PUBLISHABLE_KEY)return reply({error:'Acesso restrito.'},403);
+ try{
+ const allowed=await fetch(DB+'/rest/v1/store_admins?select=user_id&limit=1',{headers:{apikey:env.VITE_SUPABASE_PUBLISHABLE_KEY,Authorization:auth},signal:AbortSignal.timeout(6000)});
+ if(!allowed.ok||!(await allowed.json()).length)return reply({error:'Acesso restrito.'},403);
+ if(!configured(env))return reply({enabled:false,configured:false,database:false});
+ const check=await fetch(DB+'/rest/v1/reservations?select=id&limit=0',{headers:{apikey:env.SUPABASE_SERVER_KEY},signal:AbortSignal.timeout(6000)});
+ return reply({enabled:ready(env),configured:true,database:check.ok});
+ }catch{return reply({error:'Não foi possível verificar a conexão.'},503)}
+}
 async function readBody(req){const reader=req.body?.getReader();if(!reader)return null;let size=0;const chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8192){await reader.cancel();return null}chunks.push(value)}const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}catch{return null}}
 async function bucket(secret,ip){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(ip));return Array.from(new Uint8Array(sig),b=>b.toString(16).padStart(2,'0')).join('')}
 export async function onRequestPost({request,env}){
