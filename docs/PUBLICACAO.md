@@ -12,3 +12,6 @@ Não habilitar reservas reais: endpoints de escrita ainda não publicados. Este 
 Referências: https://developers.cloudflare.com/pages/functions/routing/ e https://developers.cloudflare.com/pages/functions/bindings/.
 
 O piloto inclui noindex e cabeçalhos básicos; noindex não é autenticação. Compartilhar somente com pessoas de teste. Não divulgar comercialmente até liberar o checkout e a gestão completa do estoque.
+
+## Marca e endereço curto
+Nome oficial By Cris Roza. Pasta redirect contém redirecionamento temporário 302 para o catálogo original; usar projeto Pages separado com raiz redirect e saída ., sem variáveis de ambiente. Não substituir o host original, pois ele mantém a identidade PWA, os dados locais e o Turnstile. Validar endereço curto antes de divulgar.

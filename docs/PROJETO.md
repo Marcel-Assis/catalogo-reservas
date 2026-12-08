@@ -82,3 +82,6 @@ CI e deploy do lote 13 confirmados. Atualização automática de produtos e pedi
 
 ## Lote 15 — ativação controlada
 CI e deploy do lote 14 aprovados. Controle de abertura/pausa via painel administrativo, persistido em tabela privada com padrão fechado e verificação no banco antes da criação da reserva. Exige teste seguro real aprovado, WhatsApp brasileiro e estampa disponível com foto. Chave geral do Cloudflare continua false até validar CI/deploy; depois pode ser habilitada sem abrir reservas enquanto controle do banco estiver false. Revisar privacidade e realizar teste comercial em celular. Nenhuma reserva pública foi liberada neste lote.
+
+## Identidade comercial
+Nome confirmado pelo responsável: By Cris Roza. Atualizado no banco e fallback visual. Preservada paleta rosa e demais configurações editáveis. Pasta redirect prepara endereço gratuito curto separado do aplicativo, sem duplicar banco, login ou credenciais; verificar disponibilidade e deploy antes de divulgar. Lote 15 aprovado no CI; abertura continua condicionada à validação real.

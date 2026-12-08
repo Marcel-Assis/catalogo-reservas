@@ -3,7 +3,7 @@ import {url,key,configured} from './catalog-api';
 export {palettes} from './theme.mjs';
 import {palettes} from './theme.mjs';
 export type Settings={name:string;subtitle:string;headline:string;description:string;palette:keyof typeof palettes;symbol:string;style:string;logo_path:string;banner_path:string;show_prices:boolean;show_stock:boolean;whatsapp:string;custom_colors:boolean;color_bg:string;color_accent:string;color_soft:string;icon_192_path:string;icon_512_path:string;reservation_hours:number};
-export const defaults:Settings={name:'Minha coleção',subtitle:'Feito com carinho',headline:'Pequenos detalhes, muito encanto.',description:'Escolha suas estampas favoritas e reserve sem pagar agora.',palette:'rosa',symbol:'♡',style:'delicado',logo_path:'',banner_path:'',show_prices:true,show_stock:true,whatsapp:'',custom_colors:false,color_bg:'#FFF5F8',color_accent:'#B92560',color_soft:'#FCE0EB',icon_192_path:'',icon_512_path:'',reservation_hours:24};
+export const defaults:Settings={name:'By Cris Roza',subtitle:'Feito com carinho',headline:'Pequenos detalhes, muito encanto.',description:'Escolha suas estampas favoritas e reserve sem pagar agora.',palette:'rosa',symbol:'♡',style:'delicado',logo_path:'',banner_path:'',show_prices:true,show_stock:true,whatsapp:'',custom_colors:false,color_bg:'#FFF5F8',color_accent:'#B92560',color_soft:'#FCE0EB',icon_192_path:'',icon_512_path:'',reservation_hours:24};
 export const photoUrl=(path:string)=>url+'/storage/v1/object/public/product-images/'+path.split('/').map(encodeURIComponent).join('/');
 export async function request<T>(path:string,token='',init:RequestInit={}):Promise<T>{
  if(!configured)throw Error('Banco não configurado');
