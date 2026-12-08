@@ -64,3 +64,6 @@ Build, testes SQL/concorrência e deploy do lote 8 aprovados. Adicionada tabela 
 
 ### Complemento lote 9
 Checkout com nome/WhatsApp, confirmação, validação de limites, desafio Turnstile, tratamento de resultado incerto e comprovante; endpoint Pages Function falha fechado sem ativação e bindings de runtime. Nenhum segredo configurado, reserva pública continua desabilitada. Agendador pg_cron ativo confirmado no banco, teste SQL aprovado; execução agendada ainda a conferir. CI inclui testes SQL de limites/expiração e testes unitários do checkout fechado. Validar build/deploy, integração real e privacidade antes de ativar.
+
+## Lote 10 — acessibilidade do checkout
+Público majoritariamente idoso: dois campos, um CTA principal, sem CAPTCHA interativo, aviso de privacidade acessível, alternativa de ajuda por WhatsApp, textos maiores, referências de tentativa na administração, testes simulados de origem, anti-bot, rate limit e comprovante. Turnstile invisível e segredo de limite configurados no Cloudflare; checkout ainda desligado e falta chave secreta do Supabase no runtime. Build e deploy a validar; teste integrado e revisão de privacidade pendentes. Não liberar reservas antes da validação.

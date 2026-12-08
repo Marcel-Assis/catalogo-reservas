@@ -2,16 +2,53 @@ import {useState,useEffect,useRef} from 'react';
 import type {FormEvent} from 'react';
 import {normalizePhone,validateSelection} from './checkout-logic.mjs';
 import type {ReservationItem} from './checkout-logic.mjs';
-type Challenge={render:(el:HTMLElement,options:Record<string,unknown>)=>string;reset:(id:string)=>void;remove:(id:string)=>void};
+type Challenge={render:(el:HTMLElement,options:Record<string,unknown>)=>string;execute:(id:string)=>void;reset:(id:string)=>void;remove:(id:string)=>void};
 type Receipt={id:string;status:'reserved'|'sold'|'cancelled';expires_at:string};
+let loadingChallenge:Promise<Challenge>|null=null;
+function loadChallenge():Promise<Challenge>{
+ const existing=(window as Window&{turnstile?:Challenge}).turnstile;
+ if(existing)return Promise.resolve(existing);
+ if(loadingChallenge)return loadingChallenge;
+ loadingChallenge=new Promise((resolve,reject)=>{
+ const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
+ const fail=()=>{clearTimeout(timer);script.remove();loadingChallenge=null;reject(Error('Não foi possível conectar.'))};
+ const timer=window.setTimeout(fail,12000);
+ script.onload=()=>{clearTimeout(timer);const t=(window as Window&{turnstile?:Challenge}).turnstile;if(t)resolve(t);else fail()};
+ script.onerror=fail;document.head.append(script);
+ });return loadingChallenge;
+}
 export function Checkout({siteKey,items,hours,onDone,onBack,whatsapp}:{siteKey:string;items:(ReservationItem&{name:string})[];hours:number;onDone:()=>void;onBack:()=>void;whatsapp:string}){
- const [name,setName]=useState(''),[phone,setPhone]=useState(''),[privacy,setPrivacy]=useState(false),[token,setToken]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[receipt,setReceipt]=useState<Receipt|null>(null),[attempted,setAttempted]=useState(false),[definite,setDefinite]=useState(false);
- const requestId=useRef(crypto.randomUUID()),el=useRef<HTMLDivElement>(null),widget=useRef(''),inFlight=useRef(false),challenge=useRef<Challenge|null>(null);
- useEffect(()=>{let live=true;const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
- const mount=()=>{const t=(window as Window&{turnstile?:Challenge}).turnstile;if(!live||!t||!el.current)return;challenge.current=t;widget.current=t.render(el.current,{sitekey:siteKey,action:'reserve',callback:(v:string)=>setToken(v),'expired-callback':()=>setToken(''),'error-callback':()=>{setToken('');setMessage('Não foi possível carregar a verificação. Reabra esta página.')}})};
- if((window as Window&{turnstile?:Challenge}).turnstile)mount();else{script.onload=mount;script.onerror=()=>{if(live)setMessage('Não foi possível carregar a verificação.')};document.head.append(script)}
- return()=>{live=false;if(widget.current)challenge.current?.remove(widget.current);script.remove()}},[siteKey]);
- const submit=async(e:FormEvent)=>{e.preventDefault();if(inFlight.current||!token||!privacy||!normalizePhone(phone)||!validateSelection(items))return;inFlight.current=true;setBusy(true);setAttempted(true);setMessage('');try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:requestId.current,name,phone,privacy,items,token}),cache:'no-store'});const data=await r.json();if(r.ok&&typeof data.id==='string'&&['reserved','sold','cancelled'].includes(data.status)&&typeof data.expires_at==='string'){setReceipt(data);onDone();return}setDefinite(data.definite===true);setMessage(data.error||'Resultado não confirmado. Tente novamente com os mesmos dados.')}catch{setMessage('Resultado não confirmado. Tente novamente com os mesmos dados.')}finally{inFlight.current=false;setBusy(false);setToken('');if(widget.current)challenge.current?.reset(widget.current)}};
- if(receipt)return <section className="panel checkout"><h1>{receipt.status==='reserved'?'Reserva confirmada!':receipt.status==='sold'?'Reserva já concluída':'Reserva encerrada'}</h1><p>Referência: <strong>{receipt.id}</strong></p>{receipt.status==='reserved'&&<p>Válida até {new Date(receipt.expires_at).toLocaleString('pt-BR')}. Combine pagamento e entrega com a loja.</p>}{whatsapp&&<a className="secondary" href={'https://wa.me/'+whatsapp+'?text='+encodeURIComponent('Olá! Minha referência de reserva é '+receipt.id)}>Falar com a loja</a>}<button className="primary" onClick={onBack}>Voltar ao catálogo</button></section>;
- return <form className="panel checkout" onSubmit={submit}><h1>Finalizar reserva</h1><p>Sem pagamento antecipado. Prazo previsto: {hours} h.</p><div>{items.map(i=><p key={i.product_id}>{i.quantity} × {i.name}</p>)}</div><label>Seu nome<input value={name} required maxLength={100} disabled={attempted} autoComplete="name" onChange={e=>setName(e.target.value)}/></label><label>WhatsApp com DDD<input value={phone} required maxLength={25} disabled={attempted} inputMode="tel" autoComplete="tel" onChange={e=>setPhone(e.target.value)}/></label><label className="toggle"><input type="checkbox" required checked={privacy} disabled={attempted} onChange={e=>setPrivacy(e.target.checked)}/>Li o aviso de privacidade: nome, telefone e seleção serão usados para registrar a reserva e combinar a venda. A verificação de segurança é feita pelo Cloudflare.</label><div ref={el}/><p role="alert">{message}</p><button className="primary" disabled={busy||definite||!token||!privacy||!name.trim()||!normalizePhone(phone)||!validateSelection(items)}>{busy?'Confirmando…':attempted?'Tentar novamente':'Confirmar reserva'}</button><button type="button" className="secondary" disabled={busy||(attempted&&!definite)} onClick={onBack}>Voltar</button>{attempted&&!definite&&<p className="hint">Se houver falha de conexão, tente novamente nesta tela com os mesmos dados. Não crie outro pedido antes de confirmar o resultado.</p>}</form>
+ const [name,setName]=useState(''),[phone,setPhone]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[receipt,setReceipt]=useState<Receipt|null>(null),[attempted,setAttempted]=useState(false),[definite,setDefinite]=useState(false),[failed,setFailed]=useState(false);
+ const requestId=useRef(crypto.randomUUID()),el=useRef<HTMLDivElement>(null),widget=useRef(''),inFlight=useRef(false),challenge=useRef<Challenge|null>(null),mounted=useRef(true);
+ const pending=useRef<{resolve:(token:string)=>void;reject:(e:Error)=>void}|null>(null);
+ useEffect(()=>{mounted.current=true;void loadChallenge().catch(()=>{});return()=>{mounted.current=false;pending.current?.reject(Error('Operação interrompida.'));pending.current=null;if(widget.current)challenge.current?.remove(widget.current);widget.current='';challenge.current=null}},[]);
+ async function verify(){
+ const t=await loadChallenge();if(!mounted.current||!el.current)throw Error('Operação interrompida.');
+ challenge.current=t;
+ if(widget.current){t.remove(widget.current);widget.current=''}
+ return new Promise<string>((resolve,reject)=>{
+ const finish=(value?:string)=>{clearTimeout(timer);pending.current=null;if(value)resolve(value);else reject(Error('Não foi possível conectar.'))};
+ const timer=window.setTimeout(()=>finish(),15000);
+ pending.current={resolve:finish,reject:()=>finish()};
+ try{widget.current=t.render(el.current!,{sitekey:siteKey,action:'reserve',execution:'execute',callback:(v:string)=>finish(v),'expired-callback':()=>finish(),'error-callback':()=>{finish();return true},'timeout-callback':()=>finish()});t.execute(widget.current)}catch{finish()}
+ });
+ }
+ const submit=async(e:FormEvent)=>{
+ e.preventDefault();if(inFlight.current||definite)return;
+ if(!name.trim()||!normalizePhone(phone)){setMessage('Preencha seu nome e um WhatsApp válido com DDD.');return}
+ if(!validateSelection(items)){setMessage('Revise as quantidades da sua sacola.');return}
+ inFlight.current=true;setBusy(true);setMessage('');setFailed(false);
+ try{
+ const token=await verify();if(!mounted.current)return;
+ setAttempted(true);
+ const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:requestId.current,name,phone,privacy:true,items,token}),cache:'no-store',signal:AbortSignal.timeout(30000)});
+ const data=await r.json();if(!mounted.current)return;
+ if(r.ok&&typeof data.id==='string'&&['reserved','sold','cancelled'].includes(data.status)&&typeof data.expires_at==='string'){setReceipt(data);onDone();return}
+ setDefinite(data.definite===true);setFailed(true);setMessage(data.error||'Não conseguimos confirmar agora. Tente novamente.');
+ }catch{if(mounted.current){setFailed(true);setMessage('Não conseguimos confirmar agora. Tente novamente ou peça ajuda à loja.')}}
+ finally{inFlight.current=false;if(widget.current){challenge.current?.remove(widget.current);widget.current=''}if(mounted.current)setBusy(false)}
+ };
+ const help=whatsapp?'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(attempted?'Olá! Tentei reservar e preciso conferir se deu certo. Código da tentativa: '+requestId.current+'. Por favor, confira antes de fazer outra reserva.':'Olá! Preciso de ajuda para reservar estas estampas:\n'+items.map(i=>i.quantity+' × '+i.name).join('\n')):'';
+ if(receipt)return <section className="panel checkout"><h1>{receipt.status==='reserved'?'Reserva confirmada!':receipt.status==='sold'?'Reserva já concluída':'Reserva encerrada'}</h1><p>{receipt.status==='reserved'?'Suas estampas foram separadas para você.':''}</p>{receipt.status==='reserved'&&<p>Válida até {new Date(receipt.expires_at).toLocaleString('pt-BR')}. Combine pagamento e entrega com a loja.</p>}<details><summary>Ver código da reserva</summary><p><strong>{receipt.id}</strong></p></details>{whatsapp&&<a className="primary" href={'https://wa.me/'+whatsapp+'?text='+encodeURIComponent('Olá! Minha referência de reserva é '+receipt.id)}>Falar com a loja</a>}<button className="secondary" onClick={onBack}>Voltar ao catálogo</button></section>;
+ return <form className="panel checkout" onSubmit={submit}><h1>Reservar estampas</h1><p>Não precisa pagar agora. Prazo previsto: {hours} horas.</p><div className="checkout-summary">{items.map(i=><p key={i.product_id}>{i.quantity} × {i.name}</p>)}</div><label>Seu nome<input value={name} required maxLength={100} disabled={attempted||busy} autoComplete="name" placeholder="Como podemos chamar você?" onChange={e=>setName(e.target.value)}/></label><label>Seu WhatsApp com DDD<input value={phone} required maxLength={25} disabled={attempted||busy} type="tel" autoComplete="tel" placeholder="(21) 99999-9999" onChange={e=>setPhone(e.target.value)}/></label><p className="hint">Ao confirmar, usamos seu nome e telefone para separar os produtos e combinar a venda. <a href="#/privacidade" target="_blank" rel="noopener noreferrer">Privacidade</a>.</p><div ref={el}/>{message&&<p role="alert" className="checkout-error">{message}</p>}<button className="primary checkout-confirm" disabled={busy||definite}>{busy?'Confirmando sua reserva…':attempted?'Tentar novamente':'Confirmar reserva'}</button>{failed&&help&&<a className="secondary" href={help}>Pedir ajuda pelo WhatsApp</a>}{failed&&attempted&&<p className="hint">Não faça outro pedido antes de confirmar o resultado com a loja.</p>}<button type="button" className="secondary" disabled={busy||(attempted&&!definite)} onClick={onBack}>Voltar ao catálogo</button></form>
 }

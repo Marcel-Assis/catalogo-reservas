@@ -16,7 +16,7 @@ export async function onRequestPost({request,env}){
  try{
  const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:data.token,remoteip:ip}),signal:AbortSignal.timeout(8000)});
  if(!check.ok)return reply({error:'Verificação temporariamente indisponível.'},503);
- const verified=await check.json();if(!verified.success||verified.hostname!==url.hostname||verified.action!=='reserve')return reply({error:'Refaça a verificação de segurança.'},400);
+ const verified=await check.json();if(!verified.success||verified.hostname!==url.hostname||verified.action!=='reserve')return reply({error:'Não conseguimos confirmar agora. Tente novamente.'},400);
  const limit=await rpc('consume_checkout_attempt',{p_bucket:await bucket(env.CHECKOUT_RATE_SECRET,ip)});
  if(!limit.ok)return reply({error:'Não foi possível validar o limite de tentativas.'},503);
  if(await limit.json()!==true)return reply({error:'Muitas tentativas. Tente novamente mais tarde.'},429);

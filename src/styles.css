@@ -16,3 +16,5 @@
 .stock-actions{display:flex;flex-wrap:wrap;gap:8px}.stock-actions button{flex:1;min-width:100px}.stock-edit{border:1px solid var(--line);padding:12px;border-radius:12px;display:grid;gap:10px;background:var(--bg)}
 
 .checkout{max-width:540px;margin:16px auto}.checkout a{text-decoration:none;text-align:center}.checkout strong{overflow-wrap:anywhere}.checkout .toggle{align-items:flex-start}.checkout .toggle input{flex:none}
+
+.checkout label{font-size:18px;font-weight:650}.checkout input{font-size:18px;min-height:54px}.checkout-confirm{min-height:58px;font-size:19px}.checkout-summary{background:var(--soft);padding:12px 16px;border-radius:14px}.checkout-summary p{margin:6px 0}.checkout-error{font-size:16px;color:#8b2441}.checkout details p,.panel details p{overflow-wrap:anywhere}.checkout summary,.panel summary{cursor:pointer}.checkout .hint{line-height:1.5}
