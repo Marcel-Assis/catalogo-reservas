@@ -38,3 +38,6 @@ Aba Reservas > Testar reserva. A sessão administrativa autorizada recebe soment
 
 ## Acompanhamento de reservas
 Painel aberto e sessão válida: atualização a cada 30 segundos quando visível ou ao voltar à aba, sem resetar rascunhos. Aviso visual somente para novas pendências após primeira leitura; contador inclui todas as pendências carregadas. Contato WhatsApp abre conversa com texto sugerido; envio é manual. Não é push e não alerta com aplicativo fechado. Teste privado no navegador permanece obrigatório antes da ativação pública.
+
+## Abertura controlada pelo painel
+Controle privado checkout_control inicia fechado; alteração via sessão de administradora e serviço, valida teste real, WhatsApp e estampa. RPC create_public_reservation verifica controle sob lock; pausa bloqueia novos pedidos, mas permite retry com mesmo UUID de reserva já existente. Flag geral CHECKOUT_ENABLED continua necessária. Abertura comercial exige decisão da responsável; não habilitar antes de CI, deploy e teste em navegador. Teste seguro grava apenas data de aprovação, sem pedidos de teste persistidos.

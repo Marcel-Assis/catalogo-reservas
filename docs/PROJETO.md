@@ -79,3 +79,6 @@ CI/deploy do lote 12 aprovados. Criado teste interno de conexão, Turnstile e ci
 
 ## Lote 14 — acompanhamento de reservas
 CI e deploy do lote 13 confirmados. Atualização automática de produtos e pedidos a cada 30 segundos enquanto painel visível, também ao retornar à aba; não sobrescreve rascunho de aparência nem formulários. Contador de reservas pendentes e aviso visual de novas reservas, ação para filtrar pendências, contato WhatsApp por pedido, indicação de última atualização/falha. Sem notificações push ou envio automático de mensagens (requer configuração adicional). Testes de detecção de novas reservas adicionados. Checkout público continua desligado; falta teste privado no navegador e configuração comercial. CI/deploy deste lote a confirmar.
+
+## Lote 15 — ativação controlada
+CI e deploy do lote 14 aprovados. Controle de abertura/pausa via painel administrativo, persistido em tabela privada com padrão fechado e verificação no banco antes da criação da reserva. Exige teste seguro real aprovado, WhatsApp brasileiro e estampa disponível com foto. Chave geral do Cloudflare continua false até validar CI/deploy; depois pode ser habilitada sem abrir reservas enquanto controle do banco estiver false. Revisar privacidade e realizar teste comercial em celular. Nenhuma reserva pública foi liberada neste lote.
