@@ -87,3 +87,6 @@ CI e deploy do lote 14 aprovados. Controle de abertura/pausa via painel administ
 Nome confirmado pelo responsável: By Cris Roza. Atualizado no banco e fallback visual. Preservada paleta rosa e demais configurações editáveis. Pasta redirect prepara endereço gratuito curto separado do aplicativo, sem duplicar banco, login ou credenciais; verificar disponibilidade e deploy antes de divulgar. Lote 15 aprovado no CI; abertura continua condicionada à validação real.
 
 Redirecionador `bycrisroza.pages.dev` criado e deploy aprovado; botão Compartilhar loja atualizado para o endereço curto. Endereço antigo e painel mantidos. CI/deploy do ajuste e navegação real a validar.
+
+## Ajuste de entrada numérica — feedback da administradora
+Componente monetário reutilizável em centavos inteiros com máscara 00,00, dígitos deslocados à esquerda, colagem e exclusão. Campos de quantidades inicial/movimentação e prazo usam texto numérico editável (vazio permitido durante digitação, faixa validada antes de salvar). Teclado numérico e seleção do valor ao focar; telefone permanece campo independente. Sem alterações de schema ou valores armazenados. Testes unitários e build/deploy a verificar; testar digitação em celular.

@@ -1,0 +1,1 @@
+export const MAX_CENTS:number;export function formatCents(cents:number):string;export function readMoneyDigits(text:string):number|null;export function integerDraft(text:string):string;export function readInteger(text:string,min:number,max:number):number|null;
