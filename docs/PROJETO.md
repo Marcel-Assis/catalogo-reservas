@@ -58,3 +58,6 @@ Teste concorrente do lote anterior aprovado no CI. Nova arquitetura de RPC admin
 
 ### Complemento lote 8
 Painel integrado aos RPCs administrativos: entrada, retirada, venda avulsa e confirmação/cancelamento de reserva. Repetição usa chave de idempotência mantida na sessão, não repete automaticamente. Histórico e atualização após operação; falha de atualização não é apresentada como falha da venda. Testes de autorização e regras adicionados ao CI. Supabase: testes de autorização e venda com rollback aprovados; advisor mantém aviso de proteção de senhas vazadas. Build, deploy e teste pelo navegador pendentes. Checkout público segue bloqueado.
+
+## Lote 9 — proteção de checkout e expiração
+Build, testes SQL/concorrência e deploy do lote 8 aprovados. Adicionada tabela privada de limites com janela fixa de 15 minutos (8 tentativas por hash de IP; nenhuma gravação de IP bruto), função service_role e expiração de uma reserva por execução (evita acumular locks; capacidade inicial uma por minuto). Agendamento pg_cron solicitado no Supabase; verificar execução e disponibilidade antes de lançamento. Sem checkout público habilitado. Teste SQL com rollback e teste no CI a integrar.
