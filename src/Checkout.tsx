@@ -6,7 +6,7 @@ import {saveAttempt,clearAttempt} from './checkout-recovery.mjs';
 type Challenge={render:(el:HTMLElement,options:Record<string,unknown>)=>string;execute:(id:string)=>void;reset:(id:string)=>void;remove:(id:string)=>void};
 type Receipt={id:string;status:'reserved'|'sold'|'cancelled';expires_at:string};
 let loadingChallenge:Promise<Challenge>|null=null;
-function loadChallenge():Promise<Challenge>{
+export function loadChallenge():Promise<Challenge>{
  const existing=(window as Window&{turnstile?:Challenge}).turnstile;
  if(existing)return Promise.resolve(existing);
  if(loadingChallenge)return loadingChallenge;

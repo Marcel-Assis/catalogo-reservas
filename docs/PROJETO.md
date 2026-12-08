@@ -73,3 +73,6 @@ CI e publicação do lote 10 aprovados. Recuperação de tentativa após recarre
 
 ## Lote 12 — configuração e diagnóstico
 Build, CI e deploy do lote 11 aprovados. Chave de servidor configurada manualmente como segredo no Cloudflare; checkout desativado. Implementado diagnóstico restrito ao painel, valida autorização e leitura privada sem retornar dados/segredos, com testes simulados. Banco ainda sem estampas disponíveis e sem WhatsApp comercial. Validar CI/deploy e diagnóstico em sessão real; depois teste integrado de reserva e cancelamento antes do lançamento.
+
+## Lote 13 — teste privado integrado
+CI/deploy do lote 12 aprovados. Criado teste interno de conexão, Turnstile e ciclo de reserva/baixa/retry/cancelamento com rollback; botão na aba Reservas restrito a sessão administrativa, checkout público continua false. Teste SQL aplicado e aprovado; CI/deploy e teste no navegador pendentes. Sem produtos disponíveis e WhatsApp comercial ainda vazio.

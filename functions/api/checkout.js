@@ -5,20 +5,23 @@ const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers
 function configured(env){return typeof env.TURNSTILE_SITE_KEY==='string'&&env.TURNSTILE_SITE_KEY.length>10&&typeof env.TURNSTILE_SECRET_KEY==='string'&&env.TURNSTILE_SECRET_KEY.length>10&&typeof env.CHECKOUT_RATE_SECRET==='string'&&env.CHECKOUT_RATE_SECRET.length>=32&&typeof env.SUPABASE_SERVER_KEY==='string'&&env.SUPABASE_SERVER_KEY.startsWith('sb_secret_')}
 function ready(env){return env.CHECKOUT_ENABLED==='true'&&configured(env)}
 export function onRequestGet({env,request}){if(request&&new URL(request.url).searchParams.get('diagnostico')==='1')return diagnostics(request,env);return reply(ready(env)?{enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false})}
-async function diagnostics(request,env){
+async function adminAllowed(request,env){
  const auth=request.headers.get('Authorization');
- if(!auth?.startsWith('Bearer ')||auth.length>8192||!env.VITE_SUPABASE_PUBLISHABLE_KEY)return reply({error:'Acesso restrito.'},403);
- try{
+ if(!auth?.startsWith('Bearer ')||auth.length>8192||!env.VITE_SUPABASE_PUBLISHABLE_KEY)return false;
  const allowed=await fetch(DB+'/rest/v1/store_admins?select=user_id&limit=1',{headers:{apikey:env.VITE_SUPABASE_PUBLISHABLE_KEY,Authorization:auth},signal:AbortSignal.timeout(6000)});
- if(!allowed.ok||!(await allowed.json()).length)return reply({error:'Acesso restrito.'},403);
+ if(!allowed.ok)return false;const rows=await allowed.json();return Array.isArray(rows)&&rows.length>0;
+}
+async function diagnostics(request,env){
+ try{if(!await adminAllowed(request,env))return reply({error:'Acesso restrito.'},403);
  if(!configured(env))return reply({enabled:false,configured:false,database:false});
  const check=await fetch(DB+'/rest/v1/reservations?select=id&limit=0',{headers:{apikey:env.SUPABASE_SERVER_KEY},signal:AbortSignal.timeout(6000)});
- return reply({enabled:ready(env),configured:true,database:check.ok});
+ return reply({enabled:ready(env),configured:true,database:check.ok,siteKey:check.ok?env.TURNSTILE_SITE_KEY:undefined});
  }catch{return reply({error:'Não foi possível verificar a conexão.'},503)}
 }
 async function readBody(req){const reader=req.body?.getReader();if(!reader)return null;let size=0;const chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8192){await reader.cancel();return null}chunks.push(value)}const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}catch{return null}}
 async function bucket(secret,ip){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(ip));return Array.from(new Uint8Array(sig),b=>b.toString(16).padStart(2,'0')).join('')}
 export async function onRequestPost({request,env}){
+ if(new URL(request.url).searchParams.get('teste')==='1')return testCheckout(request,env);
  if(!ready(env))return reply({error:'Reserva automática indisponível.'},503);
  const url=new URL(request.url);if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'Requisição inválida.'},403);
  const ip=request.headers.get('CF-Connecting-IP');if(!ip)return reply({error:'Não foi possível validar a conexão.'},403);
@@ -41,4 +44,21 @@ export async function onRequestPost({request,env}){
  const rows=await receipt.json();const row=rows[0];if(!row||row.id!==id||!['reserved','sold','cancelled'].includes(row.status))return reply({error:'Resultado não confirmado.'},503);
  return reply({id:row.id,status:row.status,expires_at:row.expires_at});
  }catch{return reply({error:'Conexão interrompida. Tente novamente com os mesmos dados.'},503)}
+}
+
+async function testCheckout(request,env){
+ const url=new URL(request.url);
+ if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'Requisição inválida.'},403);
+ try{
+ if(!await adminAllowed(request,env))return reply({error:'Acesso restrito.'},403);
+ if(!configured(env))return reply({error:'Conexão não configurada.'},503);
+ const ip=request.headers.get('CF-Connecting-IP');const data=await readBody(request);
+ if(!ip||typeof data?.token!=='string'||!data.token||data.token.length>2048)return reply({error:'Verificação indisponível.'},400);
+ const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:data.token,remoteip:ip}),signal:AbortSignal.timeout(8000)});
+ if(!check.ok)return reply({error:'Verificação indisponível.'},503);
+ const v=await check.json();if(!v.success||v.hostname!==url.hostname||v.action!=='reserve')return reply({error:'Não foi possível validar a verificação automática.'},400);
+ const result=await fetch(DB+'/rest/v1/rpc/checkout_self_test',{method:'POST',headers:{apikey:env.SUPABASE_SERVER_KEY,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(10000)});
+ if(!result.ok||await result.json()!==true)return reply({error:'Teste de estoque não confirmado.'},503);
+ return reply({passed:true});
+ }catch{return reply({error:'Não foi possível concluir o teste.'},503)}
 }

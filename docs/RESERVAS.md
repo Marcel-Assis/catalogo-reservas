@@ -32,3 +32,6 @@ Antes do POST, guardar em sessionStorage apenas UUID e seleção (IDs, nomes de 
 
 ## Diagnóstico de ativação
 Credencial SUPABASE_SERVER_KEY confirmada como binding secret_text no Cloudflare. CHECKOUT_ENABLED continua false. Diagnóstico acessível somente com sessão administrativa autorizada: valida membership pela API com JWT e chave publicável, testa leitura privada de zero linhas com chave de servidor e retorna somente flags. Não retorna credenciais nem PII. A administradora pode conferir na aba Reservas. Teste real do checkout e configuração do WhatsApp comercial ainda pendentes.
+
+## Teste privado de integração
+Aba Reservas > Testar reserva. A sessão administrativa autorizada recebe somente a chave pública Turnstile, executa verificação invisível real e chama POST /api/checkout?teste=1. Serviço verifica origem, autorização, token Turnstile, hostname e action. RPC checkout_self_test (exclusivo service_role) cria dados temporários em subtransação, testa baixa, idempotência e cancelamento, força rollback e verifica ausência dos registros. Não ativa checkout nem faz vendas reais. CI e deploy a validar; teste real exige sessão no navegador.
