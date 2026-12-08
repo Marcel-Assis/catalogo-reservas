@@ -1,0 +1,7 @@
+import {useEffect,useRef,useState} from 'react';import type {ReactNode} from 'react';
+export function PhotoViewer({children,onClose,onPrevious,onNext,index,count}:{children:ReactNode;onClose:()=>void;onPrevious:()=>void;onNext:()=>void;index:number;count:number}){
+ const dialog=useRef<HTMLDialogElement>(null),start=useRef(0);const [scale,setScale]=useState(1);
+ useEffect(()=>{const el=dialog.current;if(el&&!el.open)el.showModal();return()=>{if(el?.open)el.close()}},[]);
+ useEffect(()=>setScale(1),[index]);
+ return <dialog ref={dialog} className="photo-dialog" aria-label="Imagem ampliada" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}} onKeyDown={e=>{if(e.key==='ArrowLeft')onPrevious();if(e.key==='ArrowRight')onNext()}}><div className="viewer-toolbar"><span>{index+1} / {count}</span><button autoFocus onClick={onClose} aria-label="Fechar imagem">×</button></div><div className="viewer-photo" onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{if(scale!==1)return;const diff=e.changedTouches[0].clientX-start.current;if(diff>50)onPrevious();if(diff< -50)onNext()}}><div style={{width:scale*100+'%'}}>{children}</div></div><div className="viewer-toolbar"><button disabled={index===0} onClick={onPrevious} aria-label="Foto anterior">←</button><button onClick={()=>setScale(s=>s===1?2:1)}>{scale===1?'Ampliar 2×':'Reduzir'}</button><button disabled={index+1>=count} onClick={onNext} aria-label="Próxima foto">→</button></div></dialog>
+}
