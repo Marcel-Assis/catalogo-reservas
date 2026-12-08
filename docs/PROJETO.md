@@ -67,3 +67,6 @@ Checkout com nome/WhatsApp, confirmação, validação de limites, desafio Turns
 
 ## Lote 10 — acessibilidade do checkout
 Público majoritariamente idoso: dois campos, um CTA principal, sem CAPTCHA interativo, aviso de privacidade acessível, alternativa de ajuda por WhatsApp, textos maiores, referências de tentativa na administração, testes simulados de origem, anti-bot, rate limit e comprovante. Turnstile invisível e segredo de limite configurados no Cloudflare; checkout ainda desligado e falta chave secreta do Supabase no runtime. Build e deploy a validar; teste integrado e revisão de privacidade pendentes. Não liberar reservas antes da validação.
+
+## Lote 11 — recuperação e operação
+CI e publicação do lote 10 aprovados. Recuperação de tentativa após recarregar a mesma aba com UUID e seleção em sessionStorage (sem PII do cliente), retorno à finalização, reentrada dos dados e preservação da tentativa em caso de divergência, busca por código no painel e testes unitários. Falta validar CI/deploy e teste em navegador. Credencial privada de runtime ainda ausente e checkout desligado. Limitação: não recupera necessariamente após fechar a aba ou mudar de aparelho; aviso e suporte WhatsApp continuam necessários.
