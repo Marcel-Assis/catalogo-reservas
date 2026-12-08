@@ -52,3 +52,6 @@ Conta administrativa autorizada; deploy do seletor de fotos aprovado. Migração
 
 ### Complemento lote 7
 Painel com contadores (vendas limitadas ao histórico carregado), atualização manual, compartilhamento, filtros de reservas, consulta de histórico privado e prazo editável. CI com PostgreSQL 17 descartável, migrações e teste de duas sessões concorrentes; não usa o banco real nem credenciais reais. Build, teste concorrente e deploy a verificar. Advisor atual apontou proteção de senhas vazadas desativada (avaliar disponibilidade no plano; usar senha forte). A escrita pública continua indisponível.
+
+## Lote 8 — operações administrativas restritas
+Teste concorrente do lote anterior aprovado no CI. Nova arquitetura de RPC administrativa: wrappers SECURITY INVOKER no schema público, funções de privilégio restrito em schema privado não exposto, verificação auth.uid e store_admins em cada chamada. Nenhuma credencial privilegiada no navegador; anon não executa, funções originais de reserva continuam service_role. Testes SQL com rollback de usuário não autorizado e administrador cadastrado. Integrar UI e validar advisors/CI antes de uso. Reserva pública continua bloqueada; expiração automática pendente.
