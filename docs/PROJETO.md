@@ -61,3 +61,6 @@ Painel integrado aos RPCs administrativos: entrada, retirada, venda avulsa e con
 
 ## Lote 9 — proteção de checkout e expiração
 Build, testes SQL/concorrência e deploy do lote 8 aprovados. Adicionada tabela privada de limites com janela fixa de 15 minutos (8 tentativas por hash de IP; nenhuma gravação de IP bruto), função service_role e expiração de uma reserva por execução (evita acumular locks; capacidade inicial uma por minuto). Agendamento pg_cron solicitado no Supabase; verificar execução e disponibilidade antes de lançamento. Sem checkout público habilitado. Teste SQL com rollback e teste no CI a integrar.
+
+### Complemento lote 9
+Checkout com nome/WhatsApp, confirmação, validação de limites, desafio Turnstile, tratamento de resultado incerto e comprovante; endpoint Pages Function falha fechado sem ativação e bindings de runtime. Nenhum segredo configurado, reserva pública continua desabilitada. Agendador pg_cron ativo confirmado no banco, teste SQL aprovado; execução agendada ainda a conferir. CI inclui testes SQL de limites/expiração e testes unitários do checkout fechado. Validar build/deploy, integração real e privacidade antes de ativar.
