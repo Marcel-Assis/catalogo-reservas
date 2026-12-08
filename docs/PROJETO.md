@@ -119,3 +119,6 @@ SDK Supabase 2.120.0 com persistSession, autoRefreshToken, storageKey próprio, 
 
 ## Correção de acesso administrativo instalado
 Endereço direto /admin e /admin/ com rewrite SPA, compatibilidade #/admin; link do catálogo usa caminho real. Atalho administrativo no PWA reconhecido na abertura (exceto visualização explícita ?catalogo=1), manifesto administrativo com id/start_url/scope próprios, link de manifesto selecionado na administração. Push abre /admin e reutiliza janela administrativa. Autorização continua validada pelo Supabase. Teste de rota e manifesto; CI/deploy e instalação física a confirmar. A instalação anterior de cliente pode precisar ser substituída por instalação a partir de /admin; não apagar dados antes de verificar acesso e avisos.
+
+## Acesso administrativo visível
+Botão Minha loja no cabeçalho do catálogo, junto da sacola, com área de toque ampla e link direto /admin. Em telas pequenas os dois botões ficam na segunda linha do cabeçalho, sem exigir rolagem; link do rodapé mantido como alternativa. Acesso segue autenticado, sem alterar o fluxo de compra ou o cartão opcional. CI/deploy a confirmar.
