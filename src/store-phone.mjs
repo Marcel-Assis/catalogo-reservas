@@ -1,0 +1,1 @@
+export function normalizeStorePhone(raw){if(typeof raw!=='string'||!/^\+?[0-9\s().-]*$/.test(raw.trim()))return '';const d=raw.replace(/\D/g,'');return /^(?:[1-9][0-9])(?:[2-9][0-9]{7,8})$/.test(d)?'55'+d:/^55[1-9][0-9][2-9][0-9]{7,8}$/.test(d)?d:''}

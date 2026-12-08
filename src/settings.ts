@@ -1,3 +1,4 @@
+import {normalizeStorePhone} from './store-phone.mjs';
 import {fitImage} from './photo-logic.mjs';
 import {url,key,configured} from './catalog-api';
 export {palettes} from './theme.mjs';
@@ -13,7 +14,7 @@ export async function request<T>(path:string,token='',init:RequestInit={}):Promi
  if(!r.ok)throw Error('Não foi possível concluir. Confira os dados ou entre novamente.');
  const text=await r.text();return (text?JSON.parse(text):undefined) as T;
 }
-export async function loadSettings():Promise<Settings>{const rows=await request<Settings[]>('/rest/v1/store_settings?select=name,subtitle,headline,description,palette,symbol,style,logo_path,banner_path,show_prices,show_stock,whatsapp,custom_colors,color_bg,color_accent,color_soft,icon_192_path,icon_512_path,reservation_hours&id=eq.1');return rows[0]||defaults}
+export async function loadSettings():Promise<Settings>{const rows=await request<Settings[]>('/rest/v1/store_settings?select=name,subtitle,headline,description,palette,symbol,style,logo_path,banner_path,show_prices,show_stock,whatsapp,custom_colors,color_bg,color_accent,color_soft,icon_192_path,icon_512_path,reservation_hours&id=eq.1');return rows[0]?{...rows[0],whatsapp:normalizeStorePhone(rows[0].whatsapp)}:defaults}
 export async function upload(file:File,token:string){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)throw Error('Use JPG, PNG ou WebP de até 5 MB.');
  const path=crypto.randomUUID()+'.'+file.type.split('/')[1];

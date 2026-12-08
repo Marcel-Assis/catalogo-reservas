@@ -93,3 +93,6 @@ Componente monetário reutilizável em centavos inteiros com máscara 00,00, dí
 
 ## Compartilhamento acessível
 Link curto https://bycrisroza.pages.dev/ em destaque no topo do painel, com campo selecionável, botão copiar, confirmação visível e envio direto pelo WhatsApp. Sem link longo nem dependência de menu nativo. CI e deploy a confirmar.
+
+## Correção WhatsApp comercial
+Número de exemplo substituído pelo número fornecido no banco. Não fixar telefone real no código. Formulário aceita DDD e pontuação e normaliza antes de salvar; consulta pelo WhatsApp carrega configuração atual imediatamente antes de abrir a conversa. Campo de teste de contato no painel. CI e deploy a confirmar.
