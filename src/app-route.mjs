@@ -1,0 +1,2 @@
+export function appRoute(pathname,hash){if(/^\/admin\/?$/.test(pathname))return '/admin';const route=hash.slice(1);return route||'/'}
+export function initialAdminPath(pathname,hash,search,installed,recognized){if(appRoute(pathname,hash)==='/admin')return pathname==='/admin/'?null:pathname==='/admin'?null:'/admin';if(pathname==='/'&&(!hash||hash==='#/')&&!new URLSearchParams(search).has('catalogo')&&installed&&recognized)return '/admin';return null}
