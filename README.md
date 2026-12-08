@@ -14,3 +14,5 @@ A primeira versão é uma demonstração de interface, com ilustrações e estoq
 
 - [Requisitos e roadmap](docs/PROJETO.md)
 - [Diretrizes para agentes](AGENTS.md)
+
+- [Guia de publicação piloto](docs/PUBLICACAO.md)
