@@ -55,3 +55,6 @@ Painel com contadores (vendas limitadas ao histórico carregado), atualização 
 
 ## Lote 8 — operações administrativas restritas
 Teste concorrente do lote anterior aprovado no CI. Nova arquitetura de RPC administrativa: wrappers SECURITY INVOKER no schema público, funções de privilégio restrito em schema privado não exposto, verificação auth.uid e store_admins em cada chamada. Nenhuma credencial privilegiada no navegador; anon não executa, funções originais de reserva continuam service_role. Testes SQL com rollback de usuário não autorizado e administrador cadastrado. Integrar UI e validar advisors/CI antes de uso. Reserva pública continua bloqueada; expiração automática pendente.
+
+### Complemento lote 8
+Painel integrado aos RPCs administrativos: entrada, retirada, venda avulsa e confirmação/cancelamento de reserva. Repetição usa chave de idempotência mantida na sessão, não repete automaticamente. Histórico e atualização após operação; falha de atualização não é apresentada como falha da venda. Testes de autorização e regras adicionados ao CI. Supabase: testes de autorização e venda com rollback aprovados; advisor mantém aviso de proteção de senhas vazadas. Build, deploy e teste pelo navegador pendentes. Checkout público segue bloqueado.

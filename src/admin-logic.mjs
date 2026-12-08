@@ -1,0 +1,2 @@
+export function stockDelta(action,quantity){if(!Number.isInteger(quantity)||quantity<1||quantity>100000||!['add','remove','sale'].includes(action))throw Error('Informe uma quantidade inteira de 1 a 100.000.');return {kind:action==='sale'?'manual_sale':'adjustment',delta:action==='add'?quantity:-quantity}}
+export function operationKey(productId,kind,delta){return 'stock-pending-v1:'+productId+':'+kind+':'+delta}

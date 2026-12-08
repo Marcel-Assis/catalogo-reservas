@@ -17,3 +17,6 @@ A API pública de escrita NÃO está habilitada. As funções SQL são SECURITY 
 - Teste login não autorizado, leitura pública de dados privados negada, expiração automática, histórico e fluxo completo em celular.
 - Limites comerciais e prazo confirmados com administradora, aviso de privacidade finalizado.
 - Piloto existente não reserva automaticamente; manter consulta WhatsApp até validação.
+
+## Atualização administrativa — lote 8
+A administração usa wrappers SECURITY INVOKER autenticados que delegam funções privadas com verificação de auth.uid e associação store_admins a cada chamada. Não há chave de serviço no cliente. Entrada/retirada/venda avulsa e transições de reservas disponíveis para conta autorizada após deploy validado. A API pública de reserva continua desabilitada, e expiração automática ainda não está agendada.

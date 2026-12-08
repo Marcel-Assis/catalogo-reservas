@@ -33,9 +33,15 @@ jobs:
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          for file in database/test_bootstrap.sql database/initial_catalog_schema.sql database/transactional_stock.sql database/store_customization_and_admin.sql database/custom_colors_install_icons.sql database/reservation_lifecycle_stock_history.sql database/test_stock.sql database/test_reservation_lifecycle.sql; do
+          for file in database/test_bootstrap.sql database/initial_catalog_schema.sql database/transactional_stock.sql database/store_customization_and_admin.sql database/custom_colors_install_icons.sql database/reservation_lifecycle_stock_history.sql database/restricted_admin_operations.sql database/test_stock.sql database/test_reservation_lifecycle.sql database/test_admin_permissions.sql; do
             docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < "$file"
           done
+      - name: Testar conta administrativa autorizada
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 -c "insert into auth.users(id) values ('a0000000-0000-4000-8000-000000000098'); insert into public.store_admins(user_id) values ('a0000000-0000-4000-8000-000000000098');"
+          docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < database/test_admin_authorized.sql
       - name: Disputa simultânea da última unidade
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
