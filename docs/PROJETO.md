@@ -105,3 +105,6 @@ Sacola tem Finalizar pedido como única ação de compra; quando pausado, botão
 
 ## Operação de pedidos e preparação de push
 Pedidos abertos, tela inicial administrativa em Pedidos; testes e controles técnicos recolhidos em Aparência > Configurações avançadas. Pagamento e entrega independentes; primeira confirmação torna a reserva venda sem nova baixa ou expiração. Cancelamento com reposição somente antes de pagamento/entrega; casos de reembolso exigem tratamento separado. Histórico anterior não presume pagamento. Tabelas privadas para dispositivos e deduplicação de push preparadas; envio ainda precisa ser integrado. SQL e CI atualizados.
+
+## Comprovante e atendimento simples
+Total e itens retornados pelo servidor a partir dos preços registrados na reserva. Pix mostra total em destaque. Mensagens WhatsApp usam nome, itens, quantidades e total, sem UUID; tentativa incerta pede conferência, sem afirmar confirmação. Códigos permanecem internos no painel. CI e deploy a confirmar.

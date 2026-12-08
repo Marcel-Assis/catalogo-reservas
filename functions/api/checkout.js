@@ -1,3 +1,4 @@
+import {receiptDetails} from '../../src/order-message.mjs';
 import {parseCheckout} from '../../src/checkout-logic.mjs';
 const DB='https://hvmcrnxhjhdwifkityps.supabase.co';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
@@ -43,10 +44,11 @@ export async function onRequestPost({request,env}){
  if(!result.ok){const err=await result.json().catch(()=>({}));if(err.message==='CHECKOUT_PAUSED')return reply({error:'As reservas estão pausadas. Fale com a loja.',definite:true},409);if(err.message==='REQUEST_MISMATCH')return reply({error:'Confira se informou o mesmo nome da primeira tentativa.',mismatch:true},409);if(['INSUFFICIENT_STOCK','RESERVATION_LIMIT','ORDER_LIMIT','DUPLICATE_ITEMS','INVALID_ITEMS'].includes(err.message))return reply({error:err.message==='INSUFFICIENT_STOCK'?'O estoque mudou. Revise a sacola.':err.message==='RESERVATION_LIMIT'?'Limite de reservas atingido.':'Não foi possível reservar esta seleção.',definite:true},409);return reply({error:'Não foi possível confirmar o resultado. Tente novamente com os mesmos dados.'},503)}
  const id=await result.json();
  if(typeof id!=='string'||!/^[0-9a-f-]{36}$/i.test(id))return reply({error:'Resultado não confirmado. Tente novamente.'},503);
- const receipt=await fetch(DB+'/rest/v1/reservations?id=eq.'+encodeURIComponent(id)+'&select=id,status,expires_at',{headers:dbHeaders,signal:AbortSignal.timeout(8000)});
+ const receipt=await fetch(DB+'/rest/v1/reservations?id=eq.'+encodeURIComponent(id)+'&select=id,status,expires_at,reservation_items(product_name,quantity,price_cents)',{headers:dbHeaders,signal:AbortSignal.timeout(8000)});
  if(!receipt.ok)return reply({error:'Resultado não confirmado. Tente novamente com os mesmos dados.'},503);
  const rows=await receipt.json();const row=rows[0];if(!row||row.id!==id||!['reserved','sold','cancelled'].includes(row.status))return reply({error:'Resultado não confirmado.'},503);
- return reply({id:row.id,status:row.status,expires_at:row.expires_at});
+ const details=receiptDetails(row.reservation_items);if(!details)return reply({error:'Não foi possível conferir o valor. Tente novamente com os mesmos dados.'},503);
+ return reply({id:row.id,status:row.status,expires_at:row.expires_at,...details});
  }catch{return reply({error:'Conexão interrompida. Tente novamente com os mesmos dados.'},503)}
 }
 

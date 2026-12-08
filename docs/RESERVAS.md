@@ -48,3 +48,5 @@ Cliente informa apenas nome, sem telefone. RPC create_named_reservation mantém 
 Sacola sem consulta WhatsApp como alternativa de finalização. Painel mostra foto atual do produto e total do pedido; produtos não localizados ou sem imagem mostram Sem foto. A foto não é snapshot histórico.
 
 Pedidos: paid_at e delivered_at independentes, idempotentes, apenas admin. Primeira marcação converte em venda e protege contra expiração; estoque já debitado. Cancelamento simples só antes da primeira marcação. Não há estorno automático. Controles técnicos recolhidos na aparência.
+
+Comprovante inclui total_cents e itens com nome, quantidade e preço gravados. WhatsApp usa resumo legível; tentativas incertas pedem conferência sem códigos ou afirmação de sucesso.

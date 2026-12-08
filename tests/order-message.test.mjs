@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {receiptDetails,orderMessage,helpMessage} from '../src/order-message.mjs';
+test('total usa preços registrados e ignora dados extras',()=>{assert.deepEqual(receiptDetails([{product_name:'Flores',quantity:2,price_cents:1500,private:'x'}]),{items:[{name:'Flores',quantity:2,price_cents:1500}],total_cents:3000});assert.equal(receiptDetails([{product_name:'A',quantity:1,price_cents:-1}]),null)});
+test('mensagem de pedido apresenta nome, itens, quantidade e total sem código',()=>{const text=orderMessage('Maria',[{name:'Flores',quantity:2,price_cents:1500}],3000);assert.match(text,/Maria/);assert.match(text,/2 × Flores/);assert.match(text,/30,00/);assert.doesNotMatch(text,/código|referência/i)});
+test('pedido interrompido pede conferência sem afirmar sucesso',()=>{assert.match(helpMessage('Maria',[{name:'Flores',quantity:2}],true),/conferir se foi registrado/)});
