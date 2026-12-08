@@ -15,3 +15,5 @@ O piloto inclui noindex e cabeçalhos básicos; noindex não é autenticação. 
 
 ## Marca e endereço curto
 Nome oficial By Cris Roza. Pasta redirect contém redirecionamento temporário 302 para o catálogo original; usar projeto Pages separado com raiz redirect e saída ., sem variáveis de ambiente. Não substituir o host original, pois ele mantém a identidade PWA, os dados locais e o Turnstile. Validar endereço curto antes de divulgar.
+
+Endereço curto publicado no projeto Pages `bycrisroza`, deploy ddb1d8ef-c6bf-4bbd-a24c-b6aac662d718 aprovado. Compartilhar loja usa https://bycrisroza.pages.dev/; compartilhamento individual mantém URL direta da estampa. O redirecionamento HTTP foi configurado; conferir abertura em navegador real antes de divulgar. Não há domínio comprado.
