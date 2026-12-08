@@ -1,0 +1,20 @@
+begin;
+insert into public.products(id,name,price_cents,available,active) values('a0000000-0000-4000-8000-000000000071','TESTE PEDIDO',100,5,true);
+select public.reserve_stock('a0000000-0000-4000-8000-000000000072','Teste interno',null,'[{"product_id":"a0000000-0000-4000-8000-000000000071","quantity":2}]');
+select set_config('request.jwt.claim.sub',(select user_id::text from public.store_admins limit 1),true);
+select set_config('request.jwt.claims',json_build_object('sub',(select user_id::text from public.store_admins limit 1),'role','authenticated')::text,true);
+set local role authenticated;
+do $$declare rid uuid; p timestamptz;
+begin
+ select id into rid from public.reservations where request_id='a0000000-0000-4000-8000-000000000072';
+ perform public.admin_order_milestone(rid,'delivered');
+ if not exists(select 1 from public.reservations where id=rid and delivered_at is not null and paid_at is null and status='sold') then raise exception 'delivery failed';end if;
+ perform public.admin_order_milestone(rid,'paid');
+ select paid_at into p from public.reservations where id=rid;
+ perform public.admin_order_milestone(rid,'paid');
+ if p is null or not exists(select 1 from public.reservations where id=rid and paid_at=p and delivered_at is not null) then raise exception 'payment failed';end if;
+ if (select available from public.products where id='a0000000-0000-4000-8000-000000000071')<>3 then raise exception 'double debit';end if;
+end $$;
+reset role;
+do $$begin if has_function_privilege('anon','public.admin_order_milestone(uuid,text)','execute') or has_table_privilege('authenticated','public.order_push_devices','select') or has_table_privilege('anon','public.order_push_dispatch','insert') then raise exception 'unexpected permission';end if;end$$;
+rollback;

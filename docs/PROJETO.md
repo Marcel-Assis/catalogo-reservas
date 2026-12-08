@@ -102,3 +102,6 @@ Checkout com nome apenas, baixa imediata ao reservar e cancelamento/expiração 
 
 ## Ajustes de checkout e identificação visual de pedidos
 Sacola tem Finalizar pedido como única ação de compra; quando pausado, botão desabilitado com aviso e atualização periódica do estado. Sem retorno ao fluxo antigo de consulta WhatsApp. Painel de reservas exibe foto atual da estampa (por product_id), quantidade e subtotal, foto ampliável e total. Fotos antigas não são congeladas no pedido nesta etapa. CI/deploy a confirmar.
+
+## Operação de pedidos e preparação de push
+Pedidos abertos, tela inicial administrativa em Pedidos; testes e controles técnicos recolhidos em Aparência > Configurações avançadas. Pagamento e entrega independentes; primeira confirmação torna a reserva venda sem nova baixa ou expiração. Cancelamento com reposição somente antes de pagamento/entrega; casos de reembolso exigem tratamento separado. Histórico anterior não presume pagamento. Tabelas privadas para dispositivos e deduplicação de push preparadas; envio ainda precisa ser integrado. SQL e CI atualizados.
