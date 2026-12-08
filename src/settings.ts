@@ -3,8 +3,8 @@ import {fitImage} from './photo-logic.mjs';
 import {url,key,configured} from './catalog-api';
 export {palettes} from './theme.mjs';
 import {palettes} from './theme.mjs';
-export type Settings={name:string;subtitle:string;headline:string;description:string;palette:keyof typeof palettes;symbol:string;style:string;logo_path:string;banner_path:string;show_prices:boolean;show_stock:boolean;whatsapp:string;pix_key:string;custom_colors:boolean;color_bg:string;color_accent:string;color_soft:string;icon_192_path:string;icon_512_path:string;reservation_hours:number};
-export const defaults:Settings={name:'By Cris Roza',subtitle:'Feito com carinho',headline:'Pequenos detalhes, muito encanto.',description:'Escolha suas estampas favoritas e reserve sem pagar agora.',palette:'rosa',symbol:'♡',style:'delicado',logo_path:'',banner_path:'',show_prices:true,show_stock:true,whatsapp:'',pix_key:'',custom_colors:false,color_bg:'#FFF5F8',color_accent:'#B92560',color_soft:'#FCE0EB',icon_192_path:'',icon_512_path:'',reservation_hours:24};
+export type Settings={name:string;subtitle:string;headline:string;description:string;palette:keyof typeof palettes;symbol:string;style:string;logo_path:string;banner_path:string;show_hero:boolean;show_prices:boolean;show_stock:boolean;whatsapp:string;pix_key:string;custom_colors:boolean;color_bg:string;color_accent:string;color_soft:string;icon_192_path:string;icon_512_path:string;reservation_hours:number};
+export const defaults:Settings={name:'By Cris Roza',subtitle:'Feito com carinho',headline:'Pequenos detalhes, muito encanto.',description:'Escolha suas estampas favoritas e reserve sem pagar agora.',palette:'rosa',symbol:'♡',style:'delicado',logo_path:'',banner_path:'',show_hero:true,show_prices:true,show_stock:true,whatsapp:'',pix_key:'',custom_colors:false,color_bg:'#FFF5F8',color_accent:'#B92560',color_soft:'#FCE0EB',icon_192_path:'',icon_512_path:'',reservation_hours:24};
 export const photoUrl=(path:string)=>url+'/storage/v1/object/public/product-images/'+path.split('/').map(encodeURIComponent).join('/');
 export async function request<T>(path:string,token='',init:RequestInit={}):Promise<T>{
  if(!configured)throw Error('Banco não configurado');
@@ -14,7 +14,7 @@ export async function request<T>(path:string,token='',init:RequestInit={}):Promi
  if(!r.ok)throw Error('Não foi possível concluir. Confira os dados ou entre novamente.');
  const text=await r.text();return (text?JSON.parse(text):undefined) as T;
 }
-export async function loadSettings():Promise<Settings>{const rows=await request<Settings[]>('/rest/v1/store_settings?select=name,subtitle,headline,description,palette,symbol,style,logo_path,banner_path,show_prices,show_stock,whatsapp,pix_key,custom_colors,color_bg,color_accent,color_soft,icon_192_path,icon_512_path,reservation_hours&id=eq.1');return rows[0]?{...rows[0],whatsapp:normalizeStorePhone(rows[0].whatsapp)}:defaults}
+export async function loadSettings():Promise<Settings>{const rows=await request<Settings[]>('/rest/v1/store_settings?select=name,subtitle,headline,description,palette,symbol,style,logo_path,banner_path,show_hero,show_prices,show_stock,whatsapp,pix_key,custom_colors,color_bg,color_accent,color_soft,icon_192_path,icon_512_path,reservation_hours&id=eq.1');return rows[0]?{...rows[0],whatsapp:normalizeStorePhone(rows[0].whatsapp)}:defaults}
 export async function upload(file:File,token:string){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)throw Error('Use JPG, PNG ou WebP de até 5 MB.');
  const path=crypto.randomUUID()+'.'+file.type.split('/')[1];
