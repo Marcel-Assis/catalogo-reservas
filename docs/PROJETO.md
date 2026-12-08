@@ -43,3 +43,6 @@ Build e cinco testes do lote 4 aprovados. Novas colunas de aparência aplicadas 
 
 ## Lote 6 — preparação operacional do piloto
 Build e 11 testes do lote 5 aprovados. Build específico de piloto valida o projeto Supabase dedicado, chave publicável e acesso real de leitura antes da publicação; sem fallback para demo nesse build. Cabeçalhos básicos e noindex durante piloto. Cadastro com câmera traseira/galeria, até seis fotos, remoção de novas seleções, compactação JPEG proporcional até 1600px (sem metadados originais), foto obrigatória na publicação pelo painel, busca de estoque, reset de formulário e dados de sessão ao sair. Consulta WhatsApp com estado de carregamento; mensagens não prometem reserva automática. Testes de configuração e dimensionamento adicionados. Cloudflare ainda precisa ser conectado pelo responsável, administrador precisa ser autorizado e escrita de reservas/ajustes segue bloqueada. Nenhum endpoint foi publicado neste lote. Validar build e testes reais em celular.
+
+## Ajuste do cadastro de fotos
+Feedback do piloto: dois seletores nativos de arquivos pareciam duplicados no desktop. Substituídos por controles visuais personalizados, com câmera apenas em dispositivos de ponteiro coarse (heurística para celular/tablet) e botão Adicionar fotos em todos. Limite e estado ocupado desabilitam os seletores. Verificar em Android, iOS e desktop.
