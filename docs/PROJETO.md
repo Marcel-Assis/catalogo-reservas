@@ -131,3 +131,6 @@ Ação Minha loja/Administração usa pushState e muda a tela React diretamente,
 
 ## Um único endereço e aplicativo (decisão atual)
 Substitui a estratégia anterior de manifestos separados. Compartilhar e instalar a partir de https://bycrisroza.pages.dev/ para todos. Minha loja abre a administração internamente com pushState + estado React, sem navegar a outro documento. Uma única identidade de instalação (id, start_url, scope /); /admin antigo permanece apenas para compatibilidade e normaliza a /#/admin. Notificações abrem a seção interna. Sessão persistente e verificação de autorização preservadas; aparelho administrativo reconhecido pode reabrir o painel em modo instalado. Testes automatizados de rotas e manifesto; validação de login real e PWA no aparelho pendente.
+
+## Entrada administrativa discreta
+Catálogo público sem botão Minha loja nem link administrativo no rodapé. Três toques no nome/logotipo da loja na página inicial, em até quatro segundos, abrem o login no mesmo aplicativo. Após login validado, atalho Minha loja visível somente no aparelho reconhecido; ao sair, marcador removido. A ocultação é UX, não autorização: login e RLS continuam obrigatórios. Uma identidade PWA e link público único preservados. Testes de gesto, rotas e visibilidade estrutural; verificar CI, deploy e uso físico.

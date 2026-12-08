@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {registerBrandTap} from '../src/admin-entry.mjs';
+test('três toques em até quatro segundos abrem a entrada discreta',()=>{let state={count:0,started:0};for(const time of [1000,2500]){const r=registerBrandTap(state,time);assert.equal(r.open,false);state=r.state}const r=registerBrandTap(state,4900);assert.equal(r.open,true);assert.deepEqual(r.state,{count:0,started:0})});
+test('toques isolados e intervalo longo não abrem a administração',()=>{const a=registerBrandTap({count:0,started:0},1000);assert.equal(a.open,false);const b=registerBrandTap(a.state,6000);assert.equal(b.open,false);assert.equal(b.state.count,1)});
