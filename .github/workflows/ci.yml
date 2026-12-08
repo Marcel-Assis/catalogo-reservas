@@ -33,7 +33,7 @@ jobs:
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          for file in database/test_bootstrap.sql database/initial_catalog_schema.sql database/transactional_stock.sql database/store_customization_and_admin.sql database/custom_colors_install_icons.sql database/reservation_lifecycle_stock_history.sql database/restricted_admin_operations.sql database/checkout_limits_expiry_worker.sql database/checkout_self_test_rollback.sql database/administrative_checkout_launch_control.sql database/name_only_checkout_and_pix.sql database/order_milestones_push_devices.sql database/optional_home_presentation.sql database/test_name_only_checkout.sql database/test_checkout_launch.sql database/test_checkout_self_test.sql database/test_checkout_limits.sql database/test_stock.sql database/test_reservation_lifecycle.sql database/test_admin_permissions.sql; do
+          for file in database/test_bootstrap.sql database/initial_catalog_schema.sql database/transactional_stock.sql database/store_customization_and_admin.sql database/custom_colors_install_icons.sql database/reservation_lifecycle_stock_history.sql database/restricted_admin_operations.sql database/checkout_limits_expiry_worker.sql database/checkout_self_test_rollback.sql database/administrative_checkout_launch_control.sql database/name_only_checkout_and_pix.sql database/order_milestones_push_devices.sql database/optional_home_presentation.sql database/administrative_product_deletion.sql database/test_name_only_checkout.sql database/test_checkout_launch.sql database/test_checkout_self_test.sql database/test_checkout_limits.sql database/test_stock.sql database/test_reservation_lifecycle.sql database/test_admin_permissions.sql; do
             docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < "$file"
           done
       - name: Testar conta administrativa autorizada
@@ -43,6 +43,7 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 -c "insert into auth.users(id) values ('a0000000-0000-4000-8000-000000000098'); insert into public.store_admins(user_id) values ('a0000000-0000-4000-8000-000000000098');"
           docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < database/test_admin_authorized.sql
           docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < database/test_order_milestones.sql
+          docker exec -i "$PG_CONTAINER" psql -X -U postgres -v ON_ERROR_STOP=1 < database/test_product_deletion.sql
       - name: Disputa simultânea da última unidade
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}

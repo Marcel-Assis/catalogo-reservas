@@ -134,3 +134,6 @@ Substitui a estratégia anterior de manifestos separados. Compartilhar e instala
 
 ## Entrada administrativa discreta
 Catálogo público sem botão Minha loja nem link administrativo no rodapé. Três toques no nome/logotipo da loja na página inicial, em até quatro segundos, abrem o login no mesmo aplicativo. Após login validado, atalho Minha loja visível somente no aparelho reconhecido; ao sair, marcador removido. A ocultação é UX, não autorização: login e RLS continuam obrigatórios. Uma identidade PWA e link público único preservados. Testes de gesto, rotas e visibilidade estrutural; verificar CI, deploy e uso físico.
+
+## Excluir estampa (aguarda migração confirmada em produção)
+Ação Excluir estampa disponível no estoque com confirmação. Exclusão lógica (deleted_at, active=false) remove do catálogo, lista de estoque e prévia, sem reaproveitamento da estampa excluída pela interface. Registros e fotos permanecem internos para preservar histórico e pedidos pendentes; cancelamentos devolvem unidades ao registro arquivado sem republicá-lo. Operação restrita a admin, idempotente, RLS impede edição posterior e ajuste manual é bloqueado. Teste transacional com rollback e CI. Não mesclar antes de confirmar a migração no Supabase; conexão com banco falhou durante tentativa de aplicação. Nenhuma estampa real selecionada para exclusão.

@@ -47,3 +47,5 @@ body{font-size:17px;line-height:1.45}button,input,select,textarea{font-size:17px
 .header-actions.public-device{display:flex;width:auto;flex:none}.header-actions.public-device .bag{white-space:nowrap}
 @media(max-width:560px){.header-inner:has(.public-device){flex-wrap:nowrap;align-items:center}.header-inner:has(.public-device) .brand{flex:1 1 auto;min-width:0}.header-actions.public-device .bag{font-size:15px;padding:9px 10px}.brand{touch-action:manipulation}}
 @media(max-width:340px){.header-inner:has(.public-device){flex-wrap:wrap}.header-inner:has(.public-device) .brand{flex:1 1 100%}.header-actions.public-device{width:100%}.header-actions.public-device .bag{width:100%}}
+
+.admin .danger-action{background:#fff;color:#882337;border-color:#c68e98;font-weight:650}
